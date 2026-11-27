@@ -1,0 +1,83 @@
+/* Strona „Jak zapłacić” (/platnosci/, PL·UA·EN) — dokłada się do /style.css (tokeny, pasek, karty, przyciski).
+   Wygląd zatwierdzony na makiecie 27.11.2026 (K-0295/K-0303). Zasady stylu: DESIGN.md. */
+.wrap.w{max-width:860px}
+.pasek{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+
+/* A — przełącznik języka z flagami */
+.jez{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:14px;font-weight:600;background:var(--surface)}
+.jez a,.jez b{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;text-decoration:none;color:var(--muted)}
+.jez a:hover{color:var(--ink)}
+.jez b{background:var(--brand);color:#fff}
+@media (prefers-color-scheme:dark){.jez b{color:#121417}}
+.jez .flag{width:18px;height:12px}
+@media (max-width:380px){.jez a,.jez b{padding:6px 9px}}
+
+.glowa{padding:clamp(24px,5vw,52px) 0 0}
+.glowa h1{font-size:clamp(34px,5vw,48px)}
+.glowa .lead{margin:14px 0 0}
+.sek{padding-top:clamp(44px,6vw,68px)}
+.sek>h2{margin-bottom:16px}
+.sek h3{margin:30px 0 10px}
+.sek>p{margin:12px 0 0}
+.maly{font-size:15px}
+
+/* C — wybór sposobu */
+.wybor{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wybor .card{display:flex;flex-direction:column;color:var(--ink)}
+.wybor .card>a.tyt{color:var(--ink);text-decoration:none}
+.wybor h3{font-size:22px;margin:4px 0 0}
+.pol{border:2px solid var(--accent)!important}
+.tylko{font-size:14px;font-weight:600;color:var(--accent);margin:8px 0 0}
+.fakty{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;font-size:14px;color:var(--muted)}
+.fakty b{display:block;color:var(--ink);font-size:15px}
+.pod{display:flex;flex-direction:column;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.pod a{text-decoration:none;font-weight:600;font-size:15px}
+.pod a::before{content:"› ";color:var(--accent)}
+.wiecej{margin-top:auto;padding-top:16px;font-weight:600;text-decoration:none}
+.wiecej::after{content:" →"}
+
+/* D — tytuł płatności */
+.tyt4{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tyt4 .card{padding:22px}
+.tyt4 .who{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.tyt4 h3{font-size:18px;margin:6px 0 0}
+.kod{display:inline-block;margin-top:12px;font:15px/1.45 ui-monospace,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;word-break:break-word}
+@media (max-width:640px){.wybor,.tyt4{grid-template-columns:1fr}}
+.card .badge{top:18px;right:18px}
+
+/* B — ostrzeżenie o sprzedawcy (w sekcji BLIK) */
+.uwaga{background:color-mix(in srgb,var(--accent) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:16px;padding:16px 20px;margin:16px 0 0}
+.uwaga strong{display:block;margin-bottom:4px}
+
+/* E — numer telefonu */
+.tel{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:16px}
+.tel .opis{font-size:14px;color:var(--muted)}
+.tel .nr{font-size:clamp(30px,7vw,40px);font-weight:800;letter-spacing:.02em;color:var(--brand);line-height:1.2}
+.tel button{font:inherit;font-size:15px;cursor:pointer;background:transparent}
+
+/* F — kroki z numerami */
+.kroki{list-style:none;padding:0;margin:20px 0 0;counter-reset:k;display:grid;gap:12px}
+.kroki li{display:flex;gap:14px;align-items:flex-start}
+.kroki li::before{counter-increment:k;content:counter(k);flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--accent);border:1.5px solid var(--accent);margin-top:-1px}
+
+/* G — tabele banków; na telefonie każdy wiersz to karta */
+.banki{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:15px;margin-top:16px}
+.banki th,.banki td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.banki tr:last-child td{border-bottom:0}
+.banki thead th{background:color-mix(in srgb,var(--brand) 8%,var(--surface));font-size:14px}
+.banki td:first-child{font-weight:600;white-space:nowrap}
+@media (max-width:640px){
+  .banki thead{display:none}
+  .banki,.banki tbody,.banki tr,.banki td{display:block;width:100%}
+  .banki tr{border-bottom:1px solid var(--line);padding:12px 16px}
+  .banki tr:last-child{border-bottom:0}
+  .banki td{border:0;padding:2px 0;white-space:normal}
+  .banki td:first-child{font-size:16px;font-weight:700;margin-bottom:2px}
+  .banki td[data-l]::before{content:attr(data-l) ": ";color:var(--muted)}
+}
+
+/* H — potwierdzenie wpłaty */
+.potw{background:color-mix(in srgb,var(--accent) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:16px;padding:18px 20px}
+.potw p{margin:6px 0 0;color:var(--muted)}
+.contact h2{margin:0}
+.contact .big a{word-break:break-word}

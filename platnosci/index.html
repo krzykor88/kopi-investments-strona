@@ -5,100 +5,174 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Jak zapłacić — KOPI Investments</title>
-<style>
-  :root { --bg:#f6f7f9; --ink:#1b2430; --muted:#5b6675; --accent:#1f3a5f; --line:#e3e7ec;
-          --card:#ffffff; --warn-bg:#fff4e5; --warn-line:#e8a33d; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#12161c; --ink:#e8ecf1; --muted:#9aa5b4; --accent:#8fb3e0; --line:#2a323d;
-            --card:#1a2028; --warn-bg:#2b2213; --warn-line:#b9822e; }
-  }
-  body { margin:0; background:var(--bg); color:var(--ink);
-         font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
-  .wrap { max-width:720px; margin:0 auto; padding:24px 16px 48px; }
-  a { color:var(--accent); }
-  h1 { font-size:28px; margin:24px 0 6px; }
-  h2 { font-size:20px; margin:32px 0 8px; }
-  .muted { color:var(--muted); font-size:15px; }
-  .karta { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin:14px 0; }
-  .uwaga { background:var(--warn-bg); border:1px solid var(--warn-line); border-left-width:6px; border-radius:10px;
-           padding:14px 16px; margin:18px 0; }
-  .uwaga strong { display:block; margin-bottom:4px; }
-  .tytul { font-family:ui-monospace,Consolas,monospace; background:var(--bg); border:1px solid var(--line);
-           border-radius:6px; padding:2px 6px; white-space:nowrap; }
-  .numer { font-size:24px; font-weight:700; letter-spacing:.5px; }
-  ol { padding-left:22px; } li { margin:6px 0; }
-  .tabela { width:100%; overflow-x:auto; }
-  table { width:100%; border-collapse:collapse; font-size:15px; }
-  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { font-weight:600; }
-</style>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/platnosci/platnosci.css">
 </head>
 <body>
-<div class="wrap">
-  <a href="/">&larr; KOPI Investments</a>
-  <h1>Jak zapłacić</h1>
-  <p class="muted">Dla lokatorów, którzy dostali od nas mailem fakturę albo naliczenie.</p>
+<header class="nav"><div class="wrap w pasek">
+  <a class="logo" href="/">KOPI <span>Investments</span></a>
+  <nav class="jez" aria-label="Język"><b><i class="flag pl"></i>PL</b><a href="/platnosci/ua/" lang="uk" hreflang="uk"><i class="flag ua"></i>UA</a><a href="/platnosci/en/" lang="en" hreflang="en"><i class="flag gb"></i>EN</a></nav>
+</div></header>
 
-  <div class="uwaga">
-    <strong>Najpierw sprawdź, kto jest sprzedawcą na dokumencie</strong>
-    BLIK na telefon dotyczy dokumentów, na których sprzedawcą jest KOPI Investments Sp. z o.o.
-    Jeśli na dokumencie sprzedawcą jest właściciel mieszkania — płać wyłącznie na rachunek z dokumentu.
+<main class="wrap w">
+  <div class="glowa">
+    <p class="eyebrow">Dla lokatorów</p>
+    <h1>Jak zapłacić</h1>
+    <p class="lead">Dostałeś od nas mailem fakturę albo naliczenie? Tu znajdziesz sposoby zapłaty i co wpisać w tytule.</p>
   </div>
 
-  <h2>Tytuł płatności</h2>
-  <p>Przy każdej płatności — BLIK-iem czy przelewem — wpisz w tytule <strong>swoje imię i nazwisko oraz numer dokumentu z maila</strong>, np.:</p>
-  <p><span class="tytul">Jan Kowalski FV 123/11/2026</span></p>
-  <p class="muted">Dzięki temu od razu wiemy, czyja to wpłata i za co.</p>
-
-  <h2>1. BLIK na telefon</h2>
-  <div class="karta">
-    <p style="margin:0">Numer telefonu odbiorcy:</p>
-    <p class="numer" style="margin:4px 0 0">516 567 845</p>
-    <p class="muted" style="margin:4px 0 0">KOPI Investments Sp. z o.o. — tylko dla dokumentów, na których to KOPI jest sprzedawcą.</p>
+  <div class="sek" style="padding-top:28px">
+    <h2>Wybierz sposób</h2>
+    <div class="wybor">
+      <div class="card pol">
+        <span class="badge">&#9733; Polecane</span>
+        <span class="eyebrow" style="margin:0">Sposób 1</span>
+        <a class="tyt" href="#blik"><h3>BLIK na telefon</h3></a>
+        <p class="tylko">Tylko gdy sprzedawcą na dokumencie jest KOPI Investments Sp. z o.o.</p>
+        <p>Szybko z telefonu.</p>
+        <div class="fakty"><span><b>od razu</b>także w weekend</span><span><b>0 zł</b>w większości banków</span></div>
+        <a class="wiecej" href="#blik">Jak zapłacić BLIK-iem</a>
+      </div>
+      <div class="card">
+        <span class="eyebrow" style="margin:0">Sposób 2</span>
+        <a class="tyt" href="#przelew"><h3>Przelew zwykły</h3></a>
+        <p>Najpopularniejszy; dane z maila albo dokumentu.</p>
+        <div class="fakty"><span><b>zwykle następny dzień roboczy</b></span><span><b>w większości kont bez opłaty</b></span></div>
+        <div class="pod"><a href="#qr">kodem QR z dokumentu — bank sam wpisze dane</a><a href="#ekspres">przelew ekspresowy (natychmiastowy) — termin jest dziś</a></div>
+      </div>
+    </div>
   </div>
-  <ol>
-    <li>Otwórz aplikację swojego banku i wybierz <strong>BLIK → Przelew na telefon</strong> (w niektórych bankach: „Przelew na numer telefonu”).</li>
-    <li>Wpisz numer <strong>516 567 845</strong>.</li>
-    <li>Wpisz kwotę z dokumentu.</li>
-    <li>W tytule wpisz <strong>imię i nazwisko + numer dokumentu</strong>.</li>
-    <li>Zatwierdź w aplikacji (PIN albo odcisk palca).</li>
-  </ol>
-  <p>Pieniądze dochodzą zwykle w kilka sekund do kilku minut. W większości banków przelew na telefon BLIK jest bezpłatny — opłatę, jeśli jest, pokaże aplikacja przed zatwierdzeniem.</p>
 
-  <h3 style="font-size:17px;margin:22px 0 6px">Limity BLIK na telefon w bankach</h3>
-  <p>Każdy bank ma własny limit przelewu na telefon. Jeśli kwota z dokumentu jest wyższa niż Twój limit, zapłać przelewem (punkt 2).</p>
-  <div class="tabela">
-  <table>
-    <tr><th>Bank</th><th>Limit przelewu na telefon BLIK</th></tr>
-    <tr><td><a href="https://www.pkobp.pl/klient-indywidualny/aplikacja-iko-ipko/limity" rel="nofollow">PKO BP (IKO)</a></td><td>1 500 zł dziennie; w IKO można podnieść do 3 000 zł</td></tr>
-    <tr><td><a href="https://www.mbank.pl/indywidualny/aplikacja-i-serwis/platnosci/przelewy-na-numer-telefonu/" rel="nofollow">mBank</a></td><td>2 000 zł jeden przelew, domyślnie 5 przelewów dziennie</td></tr>
-    <tr><td><a href="https://www.ing.pl/indywidualni/karty/limity-transakcyjne/limity-i-ustawienia-blika" rel="nofollow">ING</a></td><td>domyślnie 500 zł jeden przelew i 1 000 zł dziennie; w aplikacji można podnieść do 1 000 zł i 2 000 zł</td></tr>
-    <tr><td><a href="https://www.erste.pl/klient-indywidualny/karty-platnosci-i-kantor/blik" rel="nofollow">Santander (dziś Erste Bank Polska)</a></td><td>do 5 000 zł jeden przelew do innego banku</td></tr>
-    <tr><td><a href="https://www.bankmillennium.pl/klienci-indywidualni/wsparcie/bank-na-co-dzien/przelewy" rel="nofollow">Millennium</a></td><td>do 5 000 zł jeden przelew</td></tr>
-    <tr><td><a href="https://www.aliorbank.pl/dodatkowe-informacje/pomoc/pytania-i-odpowiedzi/Czy-moge-zmienic-limity-transakcji-BLIK-oraz-przelewow-na-telefon-BLIK.html" rel="nofollow">Alior</a></td><td>domyślnie 1 000 zł dziennie; można podnieść do 5 000 zł</td></tr>
-    <tr><td><a href="https://www.bnpparibas.pl/klienci-indywidualni/platnosci/blik" rel="nofollow">BNP Paribas</a></td><td>1 000 zł jeden przelew, 3 000 zł dziennie</td></tr>
-    <tr><td><a href="https://www.credit-agricole.pl/pytania-i-odpowiedzi/platnosci-mobilne/jakie-sa-limity-dla-blika" rel="nofollow">Credit Agricole</a></td><td>1 000 zł jeden przelew</td></tr>
-    <tr><td><a href="https://www.velobank.pl/klienci-indywidualni/pomoc/przelewy-na-telefon-blik/jaka-jest-maksymalna-kwota-przelewu-na-telefon-blik.html" rel="nofollow">VeloBank</a></td><td>3 000 zł (jeden przelew i zarazem dziennie)</td></tr>
-    <tr><td>Citi Handlowy</td><td>500 zł jeden przelew</td></tr>
-    <tr><td>Pekao (PeoPay)</td><td>sprawdź w aplikacji banku</td></tr>
-    <tr><td>Revolut i inne banki</td><td>sprawdź w aplikacji banku</td></tr>
-  </table>
+  <div class="sek" id="tytul">
+    <h2>Tytuł płatności</h2>
+    <p style="margin:0 0 16px">Wpisz w tytule jedną z czterech form:</p>
+    <div class="tyt4">
+      <div class="card"><span class="who">Najlepsze dla księgowego</span><h3>Sam numer dokumentu</h3><span class="kod">FV 1/05/11/2026</span></div>
+      <div class="card"><span class="who">Najlepsze dla nas</span><h3>Samo imię i nazwisko</h3><span class="kod">Jan Kowalski</span></div>
+      <div class="card pol"><span class="badge">&#9733; Polecane</span><span class="who">Idealny lokator &#x1F609;</span><h3>Imię i nazwisko + numer dokumentu</h3><span class="kod">Jan Kowalski FV 1/05/11/2026</span></div>
+      <div class="card"><span class="who">Kombinator &#x1F913;</span><h3>Wszystko naraz</h3><span class="kod">Jan Kowalski FV 1/05/11/2026 ul. Klonowa 12/1 pokój 3 czynsz za czerwiec</span></div>
+    </div>
+    <p class="muted maly">Przy kodzie QR tytuł wpisuje się sam.</p>
   </div>
-  <p class="muted">Sprawdzone 27.11.2026 na stronach banków. Banki zmieniają limity — aktualny zawsze pokazuje aplikacja Twojego banku.</p>
 
-  <h2>2. Przelew zwykły albo natychmiastowy</h2>
-  <ol>
-    <li>Rachunek do przelewu znajdziesz <strong>w mailu i na dokumencie</strong> — przepisz go stamtąd (najlepiej skopiuj).</li>
-    <li>Odbiorca: sprzedawca z dokumentu.</li>
-    <li>Kwota: z dokumentu.</li>
-    <li>Tytuł: <strong>imię i nazwisko + numer dokumentu</strong>.</li>
-  </ol>
-  <p><strong>Przelew zwykły</strong> (Elixir) dochodzi zwykle w ciągu jednego dnia roboczego; zlecony w piątek wieczorem albo w weekend — w najbliższy dzień roboczy.
-     <strong>Przelew natychmiastowy</strong> (Express Elixir) dochodzi w kilka minut, także w weekend, ale banki często pobierają za niego opłatę — sprawdź w aplikacji przed zatwierdzeniem.</p>
+  <div class="sek" id="blik">
+    <p class="eyebrow">Sposób 1 · &#9733; Polecane</p>
+    <h2>BLIK na telefon</h2>
+    <div class="uwaga"><strong>Najpierw sprawdź sprzedawcę na dokumencie</strong>
+      BLIK na telefon dotyczy dokumentów, na których sprzedawcą jest KOPI Investments Sp. z o.o.
+      Jeśli na dokumencie sprzedawcą jest właściciel mieszkania — płać wyłącznie na rachunek właściciela z dokumentu (najprościej <a href="#qr">kodem QR</a>).</div>
+    <div class="tel">
+      <div><div class="opis">Numer odbiorcy — KOPI Investments Sp. z o.o.</div><div class="nr">516 567 845</div></div>
+      <button class="btn btn-ghost" type="button" data-kopiuj="516567845" data-ok="Skopiowano &#10003;">Kopiuj numer</button>
+    </div>
+    <ol class="kroki">
+      <li><span>Otwórz aplikację banku i wybierz <strong>przelew na telefon</strong> (gdzie — w tabeli niżej).</span></li>
+      <li><span>Wpisz numer <strong>516 567 845</strong> — sprawdź dwa razy, czy cyfry się zgadzają.</span></li>
+      <li><span>Wpisz kwotę z dokumentu.</span></li>
+      <li><span>W tytule wpisz jedną z <a href="#tytul">czterech form</a>.</span></li>
+      <li><span>Zatwierdź w aplikacji (PIN albo odcisk palca).</span></li>
+    </ol>
+    <p>Pieniądze dochodzą zwykle w kilka sekund. Przelew na telefon BLIK jest <strong>bezpłatny</strong> — tak podają strony i cenniki banków: PKO BP, mBank, ING, Pekao, Millennium, Erste, BNP Paribas (stan na 27.11.2026). W innych bankach sprawdź cennik swojego banku.</p>
+    <p><strong>Kwota wyższa niż limit Twojego banku?</strong> Wyślij ją w kilku przelewach BLIK (także następnego dnia, w każdym ten sam tytuł), zapłać zwykłym przelewem albo podnieś limit, jeśli Twój bank na to pozwala (tabela niżej).</p>
 
-  <h2>Masz pytanie?</h2>
-  <p>Napisz: <a href="mailto:kopi.investments@gmail.com">kopi.investments@gmail.com</a> albo zadzwoń: <a href="tel:+48508488270">508 488 270</a></p>
-</div>
+    <h3>Gdzie w aplikacji i jaki limit</h3>
+    <table class="banki">
+      <thead><tr><th>Bank</th><th>Gdzie w aplikacji</th><th>Limit przelewu na telefon BLIK</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://www.pkobp.pl/klient-indywidualny/aplikacja-iko-ipko/limity" rel="nofollow">PKO BP (IKO)</a></td><td data-l="Gdzie">Płatności → Przelew na telefon → Nowy przelew</td><td data-l="Limit">1 500 zł dziennie; w IKO można podnieść do 3 000 zł</td></tr>
+        <tr><td><a href="https://www.mbank.pl/indywidualny/aplikacja-i-serwis/platnosci/przelewy-na-numer-telefonu/" rel="nofollow">mBank</a></td><td data-l="Gdzie">Płatności → Przelew na telefon → „+” i numer</td><td data-l="Limit">2 000 zł jeden przelew, domyślnie 5 przelewów dziennie</td></tr>
+        <tr><td><a href="https://www.ing.pl/indywidualni/karty/limity-transakcyjne/limity-i-ustawienia-blika" rel="nofollow">ING</a></td><td data-l="Gdzie">—</td><td data-l="Limit">domyślnie 500 zł jeden przelew i 1 000 zł dziennie; w aplikacji można podnieść do 1 000 zł i 2 000 zł</td></tr>
+        <tr><td><a href="https://www.erste.pl/klient-indywidualny/karty-platnosci-i-kantor/blik" rel="nofollow">Erste Bank Polska (dawniej Santander)</a></td><td data-l="Gdzie">—</td><td data-l="Limit">do 5 000 zł jeden przelew do innego banku</td></tr>
+        <tr><td><a href="https://www.bankmillennium.pl/klienci-indywidualni/wsparcie/bank-na-co-dzien/przelewy" rel="nofollow">Millennium</a></td><td data-l="Gdzie">przelew na telefon → Wykonaj przelew</td><td data-l="Limit">do 5 000 zł jeden przelew</td></tr>
+        <tr><td><a href="https://www.aliorbank.pl/dodatkowe-informacje/pomoc/pytania-i-odpowiedzi/Czy-moge-zmienic-limity-transakcji-BLIK-oraz-przelewow-na-telefon-BLIK.html" rel="nofollow">Alior</a></td><td data-l="Gdzie">Płatności i Usługi → Przelew na telefon</td><td data-l="Limit">domyślnie 1 000 zł dziennie; można podnieść do 5 000 zł</td></tr>
+        <tr><td><a href="https://www.bnpparibas.pl/aplikacja-mobilna-go-mobile/funkcje-aplikacji/platnosci-i-przelewy/przelew-na-telefon" rel="nofollow">BNP Paribas (GOmobile)</a></td><td data-l="Gdzie">Płatności → Przelew na telefon → DALEJ → ZATWIERDŹ</td><td data-l="Limit">1 000 zł jeden przelew, 3 000 zł dziennie</td></tr>
+        <tr><td><a href="https://www.credit-agricole.pl/pytania-i-odpowiedzi/platnosci-mobilne/jakie-sa-limity-dla-blika" rel="nofollow">Credit Agricole</a></td><td data-l="Gdzie">—</td><td data-l="Limit">1 000 zł jeden przelew</td></tr>
+        <tr><td><a href="https://www.velobank.pl/klienci-indywidualni/pomoc/przelewy-na-telefon-blik/jaka-jest-maksymalna-kwota-przelewu-na-telefon-blik.html" rel="nofollow">VeloBank</a></td><td data-l="Gdzie">—</td><td data-l="Limit">3 000 zł (jeden przelew i zarazem dziennie)</td></tr>
+        <tr><td>Pekao (PeoPay), Revolut i inne</td><td data-l="Gdzie">—</td><td data-l="Limit">sprawdź w aplikacji banku</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sek" id="przelew">
+    <p class="eyebrow">Sposób 2</p>
+    <h2>Przelew zwykły albo ekspresowy</h2>
+    <p><strong>Przelew zwykły</strong> (Elixir) dochodzi zwykle w ciągu jednego dnia roboczego; zlecony w piątek wieczorem albo w weekend — w najbliższy dzień roboczy. W większości kont jest bez opłaty — sprawdź cennik swojego banku.
+       <strong>Przelew ekspresowy (natychmiastowy</strong>, Express Elixir) dochodzi w kilka sekund do kilkunastu minut, także w weekend, ale większość banków pobiera za niego opłatę.</p>
+
+    <h3 id="qr">Najprościej: kod QR z dokumentu</h3>
+    <p>Na każdym dokumencie od nas, w części „Przelew bankowy”, jest kod QR z danymi do przelewu: odbiorca, numer rachunku, kwota i tytuł.
+       Kod <strong>nie otwiera strony internetowej</strong> — czyta go aplikacja banku (zwykły aparat telefonu pokaże sam tekst).</p>
+    <ol class="kroki">
+      <li><span>Otwórz dokument na komputerze albo na drugim urządzeniu (albo wydrukuj).</span></li>
+      <li><span>W aplikacji banku wybierz skanowanie kodu (tabela niżej) i skieruj aparat na kod. Za pierwszym razem aplikacja zwykle zapyta o dostęp do aparatu — zezwól.</span></li>
+      <li><span>Sprawdź, co bank wpisał: odbiorca i kwota jak na dokumencie, ostatnie 4 cyfry rachunku takie same jak na dokumencie.</span></li>
+      <li><span>Zatwierdź. Jeśli termin płatności jest dziś — zaznacz przelew ekspresowy (<a href="#ekspres">tabela niżej</a>).</span></li>
+    </ol>
+    <p>Kod czytają m.in.: mBank, Millennium, Alior, BNP Paribas, Erste (sprawdzone 27.11.2026). <strong>W Banku Pocztowym kod z naszych dokumentów nie zadziała</strong> — zapłać BLIK-iem albo wpisz dane ręcznie.</p>
+    <table class="banki">
+      <thead><tr><th>Bank</th><th>Gdzie w aplikacji</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://www.mbank.pl/indywidualny/aplikacja-i-serwis/dodatkowe-uslugi/zeskanuj-zaplac/" rel="nofollow">mBank</a></td><td data-l="Gdzie">„Zeskanuj lub utwórz”</td></tr>
+        <tr><td><a href="https://www.pkobp.pl/klient-indywidualny/aplikacja-iko-ipko/zeskanuj-i-zaplac" rel="nofollow">PKO BP (IKO)</a></td><td data-l="Gdzie">Płatności → Zeskanuj i zapłać</td></tr>
+        <tr><td><a href="https://bankmillennium.pl/pierwszykrokonline/przelewy-na-telefonie" rel="nofollow">Millennium</a></td><td data-l="Gdzie">Płatności → Zeskanuj kod i zapłać</td></tr>
+        <tr><td>BNP Paribas (GOmobile)</td><td data-l="Gdzie">dolne menu Płatności → Płatność QR</td></tr>
+        <tr><td><a href="https://www.aliorbank.pl/aplikacja" rel="nofollow">Alior Mobile</a></td><td data-l="Gdzie">Płatności i Usługi → Zeskanuj i zapłać</td></tr>
+        <tr><td>Erste Bank Polska</td><td data-l="Gdzie">Płatności → Skanuj i płać</td></tr>
+        <tr><td>Bank Pocztowy</td><td data-l="Gdzie">Płatności → Skanuj i płać — <strong>naszego kodu nie przyjmuje</strong></td></tr>
+        <tr><td>inne banki</td><td data-l="Gdzie">szukaj w płatnościach opcji ze słowem „QR” albo „Zeskanuj”</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Albo ręcznie</h3>
+    <ol class="kroki">
+      <li><span>Rachunek przepisz <strong>z maila lub dokumentu</strong> (najlepiej skopiuj).</span></li>
+      <li><span>Odbiorca: sprzedawca z dokumentu. Kwota: z dokumentu.</span></li>
+      <li><span>Tytuł: jedna z <a href="#tytul">czterech form</a>.</span></li>
+      <li><span>Jeśli termin płatności jest dziś — zaznacz przelew ekspresowy (tabela niżej).</span></li>
+    </ol>
+
+    <h3 id="ekspres">Przelew ekspresowy (natychmiastowy) — jak zaznaczyć i ile kosztuje</h3>
+    <table class="banki">
+      <thead><tr><th>Bank</th><th>Jak zaznaczyć w aplikacji</th><th>Opłata w aplikacji (konto standardowe)</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://www.erste.pl/klient-indywidualny/karty-platnosci-i-kantor/przelew-natychmiastowy" rel="nofollow">Erste Bank Polska (dawniej Santander)</a></td><td data-l="Jak">—</td><td data-l="Opłata"><strong>0 zł</strong> (Konto Smart, Max, Platinum)</td></tr>
+        <tr><td><a href="https://cdn.revolut.com/terms_and_conditions/pdf/op_aty_dla_klient_w_indywidualnych_polska_98223ee8_2.0.0_1742479091_pl.pdf" rel="nofollow">Revolut</a></td><td data-l="Jak">przelew na polski rachunek idzie natychmiast, gdy to możliwe</td><td data-l="Opłata"><strong>0 zł</strong></td></tr>
+        <tr><td><a href="https://pkobp.pl/klient-indywidualny/aplikacja-iko-ipko/przelew-natychmiastowy" rel="nofollow">PKO BP (IKO)</a></td><td data-l="Jak">na formularzu: „Przelew natychmiastowy” (do 3 000 zł)</td><td data-l="Opłata">4,99 zł</td></tr>
+        <tr><td><a href="https://www.mbank.pl/indywidualny/aplikacja-i-serwis/platnosci/przelewy/" rel="nofollow">mBank</a></td><td data-l="Jak">Płatności → rodzaj przelewu → express ELIXIR</td><td data-l="Opłata">5 zł</td></tr>
+        <tr><td><a href="https://www.ing.pl/indywidualni/aplikacja-mobilna/przelewy/przelewy-ekspresowe" rel="nofollow">ING</a></td><td data-l="Jak">—</td><td data-l="Opłata">5 zł (w niektórych planach część albo wszystkie za 0 zł)</td></tr>
+        <tr><td><a href="https://www.pekao.com.pl/dam/jcr:eab0d421-5e06-4d39-a23a-a4b9a98e9c0c/Taryfa-prowizji-i-oplat-oferta-biezaca-od-1-11-2025.pdf" rel="nofollow">Pekao</a></td><td data-l="Jak">—</td><td data-l="Opłata">5 zł (Konto Przekorzystne)</td></tr>
+        <tr><td><a href="https://www.aliorbank.pl/dam/jcr:a6d21731-b72a-4851-a73d-7fdbc22220ad/toip-konta-osobiste-do-31052026.pdf" rel="nofollow">Alior</a></td><td data-l="Jak">Płatności → Przelewy: Krajowy → Dodatkowe opcje → przelew natychmiastowy</td><td data-l="Opłata">5 zł (5 w miesiącu za 0 zł z Korzyścią „Pakiet bezpłatnych przelewów natychmiastowych”)</td></tr>
+        <tr><td><a href="https://www.velobank.pl/centralne_repozytorium_dokumentow/D1FACEE0B86E7AC6141100F319EF83D02728098B4BE5112B0E5EDA0212595AED" rel="nofollow">VeloBank</a></td><td data-l="Jak">—</td><td data-l="Opłata">5 zł</td></tr>
+        <tr><td><a href="https://lp.bnpparibas.pl/plannapremie/Taryfa%20Prowizji%20i%20Op%C5%82at_01%2003%202026.pdf" rel="nofollow">BNP Paribas (GOmobile)</a></td><td data-l="Jak">Płatności → Przelew krajowy → Typ przelewu: Natychmiastowy</td><td data-l="Opłata">6 zł (Konto Otwarte na Ciebie)</td></tr>
+        <tr><td><a href="https://static.credit-agricole.pl/asset/c/e/n/cennik-kont-indywidualni-16112026_37224.pdf" rel="nofollow">Credit Agricole</a></td><td data-l="Jak">—</td><td data-l="Opłata">7 zł albo abonament 10 zł miesięcznie</td></tr>
+        <tr><td><a href="https://www.bankmillennium.pl/delegate/managedfiles/21/latest" rel="nofollow">Millennium</a></td><td data-l="Jak">na dole formularza: „Przelew natychmiastowy”</td><td data-l="Opłata">9,90 zł (Millennium 360°; starsze Konto 360°: 5 zł)</td></tr>
+      </tbody>
+    </table>
+    <p class="muted maly">Limity i opłaty sprawdzone 27.11.2026 na stronach i w cennikach banków. <strong>Banki je zmieniają</strong> — aktualne sprawdzisz w cenniku albo aplikacji swojego banku. Opłata może zależeć od rodzaju konta.</p>
+  </div>
+
+  <div class="sek">
+    <div class="potw"><strong>Potwierdzenie wpłaty — testujemy nowy system</strong>
+      <p>Często (choć jeszcze nie zawsze) dostaniesz od nas wiadomość, że Twoja wpłata do nas dotarła — w ciągu kilku do kilkunastu minut od jej zaksięgowania na naszym rachunku bankowym. Brak takiej wiadomości nie oznacza, że wpłata nie doszła.</p></div>
+  </div>
+
+  <div class="sek">
+    <div class="contact"><h2>Masz pytanie?</h2>
+      <div class="big"><a href="mailto:kopi.investments@gmail.com">kopi.investments@gmail.com</a><a href="tel:+48508488270">508 488 270</a></div>
+      <p class="muted maly" style="margin-top:18px">Nigdy nie płać na numer rachunku podany w innej wiadomości niż nasz dokument.</p></div>
+  </div>
+</main>
+
+<footer><div class="wrap w"><span>© 2026 KOPI Investments Sp. z o.o.</span><nav><a href="/polityka-prywatnosci.html">Polityka prywatności</a></nav></div></footer>
+
+<script>
+document.querySelectorAll('[data-kopiuj]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var ok = function () { b.innerHTML = b.getAttribute('data-ok'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(b.getAttribute('data-kopiuj')).then(ok, function () {});
+  });
+});
+</script>
 <script src="/licznik.js" defer></script>
 </body>
 </html>
