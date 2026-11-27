@@ -10,7 +10,14 @@
 .jez b{background:var(--brand);color:#fff}
 @media (prefers-color-scheme:dark){.jez b{color:#121417}}
 .jez .flag{width:18px;height:12px}
-@media (max-width:380px){.jez a,.jez b{padding:6px 9px}}
+@media (max-width:480px){
+  .pasek{gap:10px}
+  .pasek .logo{font-size:16px}
+  .jez{font-size:13px;flex-shrink:0}
+  .jez a,.jez b{padding:6px 8px;gap:5px}
+  .jez .flag{width:16px;height:11px}
+}
+@media (max-width:350px){.pasek .logo span{display:none}}
 
 .glowa{padding:clamp(24px,5vw,52px) 0 0}
 .glowa h1{font-size:clamp(34px,5vw,48px)}
@@ -75,6 +82,14 @@
   .banki td:first-child{font-size:16px;font-weight:700;margin-bottom:2px}
   .banki td[data-l]::before{content:attr(data-l) ": ";color:var(--muted)}
 }
+
+/* Logo banków w tabelach — zawsze na białej płytce (czytelne też w trybie ciemnym); Erste ma tylko białe logo → niebieska płytka */
+.bank-logo{display:flex;gap:6px;width:max-content}
+a.bank-logo img{transition:border-color .2s}
+a.bank-logo:hover img{border-color:var(--accent)}
+.dop{display:block;margin-top:4px;font-size:13px;font-weight:400;color:var(--muted)}
+.bank-logo img{height:28px;width:auto;max-width:120px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 6px;box-sizing:content-box}
+.bank-logo.ciemne img{background:#2870ED;border-color:#2870ED}
 
 /* H — potwierdzenie wpłaty */
 .potw{background:color-mix(in srgb,var(--accent) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:16px;padding:18px 20px}
