@@ -27,7 +27,7 @@
       <div class="card pol">
         <span class="badge">&#9733; Рекомендуємо</span>
         <span class="eyebrow" style="margin:0">Спосіб 1</span>
-        <a class="tyt" href="#blik"><h3>BLIK на номер телефону</h3></a>
+        <a class="tyt" href="#blik"><img class="blik-logo" src="/img/banki/blik.svg" alt="BLIK"><h3>BLIK на номер телефону</h3></a>
         <p class="tylko">Тільки коли продавцем у документі є KOPI Investments Sp. z o.o.</p>
         <p>Швидко з телефону.</p>
         <div class="fakty"><span><b>одразу</b>також у вихідні</span><span><b>0 zł</b>у більшості банків</span></div>
@@ -41,6 +41,17 @@
         <div class="pod"><a href="#qr">QR-кодом з документа — банк сам впише дані</a><a href="#ekspres">експрес-переказ (миттєвий) — термін оплати сьогодні</a></div>
       </div>
     </div>
+    <details class="card gotowka" id="gotowka"><summary><span><span class="gotowka-loga"><img src="/img/banki/poczta.svg" alt="Poczta Polska"><img src="/img/banki/zabka.svg" alt="Żabka"></span>Рідше: готівкою в Poczta Polska або в Żabka</span></summary>
+      <p>Дорожче й повільніше, ніж BLIK чи переказ — але можливо. Ви вносите готівку на <strong>рахунок з документа</strong>, той самий, що й для звичайного переказу. Майте при собі документ або записані дані: номер рахунку, отримувач (продавець з документа), сума і призначення (одна з <a href="#tytul">чотирьох форм</a>). Перевірте номер рахунку на підтвердженні й збережіть його.</p>
+      <table class="banki">
+        <thead><tr><th>Де</th><th>Комісія</th><th>Гроші надходять</th></tr></thead>
+        <tbody>
+          <tr><td><a class="bank-logo" href="https://www.poczta-polska.pl/finanse/przekazy/wplata-na-rachunek-bankowy/wplata-standard/" rel="nofollow"><img src="/img/banki/poczta.svg" alt="Poczta Polska" loading="lazy"></a><span class="dop">Poczta Polska · „Wpłata Standard” у поштовому відділенні</span></td><td data-l="Комісія"><a href="https://www.poczta-polska.pl/wp-content/uploads/2026/03/Cennik-uslug-przekazu-pocztowego-oraz-przekazu-pienieznego-w-tym-na-rachunek-bankowy.pdf" rel="nofollow">6,20 zł до 600 zł</a>; понад 600 zł — 1,05% від усієї суми (напр. 1 000 zł → 10,50 zł)</td><td data-l="Гроші надходять">1–2 робочі дні</td></tr>
+          <tr><td><a class="bank-logo" href="https://www.zabka.pl/wygodne-uslugi/oplac-rachunki/" rel="nofollow"><img src="/img/banki/zabka.svg" alt="Żabka" loading="lazy"></a><span class="dop">Żabka · „Opłać rachunki” (оплата рахунків) на касі</span></td><td data-l="Комісія">1,99 zł до 1 000 zł; понад — 1,99 zł + 0,3% суми; не більше ≈1 000 євро за один платіж</td><td data-l="Гроші надходять">1–2 робочі дні</td></tr>
+        </tbody>
+      </table>
+      <p>Наші документи не мають штрихкоду, тож у Żabka касир введе дані вручну. Це довше, але <strong>можливо</strong> — у нас теж бували такі оплати. Платіжні оператори лише застерігають, що не кожен магазин це приймає. Комісії за тарифами Poczta Polska (з 1.04.2026) і платіжних операторів у Żabka, станом на 27.11.2026.</p>
+    </details>
   </div>
 
   <div class="sek" id="tytul">
@@ -49,25 +60,34 @@
     <div class="tyt4">
       <div class="card"><span class="who">Найкраще для бухгалтера</span><h3>Тільки номер документа</h3><span class="kod">FV 1/05/11/2026</span></div>
       <div class="card"><span class="who">Найкраще для нас</span><h3>Тільки ім'я та прізвище</h3><span class="kod">Jan Kowalski</span></div>
-      <div class="card pol"><span class="badge">&#9733; Рекомендуємо</span><span class="who">Ідеальний мешканець &#x1F609;</span><h3>Ім'я та прізвище + номер документа</h3><span class="kod">Jan Kowalski FV 1/05/11/2026</span></div>
+      <div class="card pol"><span class="badge">&#9733; Рекомендуємо</span><span class="who">Ідеальний мешканець &#x1F609;</span><h3>Ім'я та прізвище + номер документа</h3><span class="kod">Jan Kowalski FV 1/05/11/2026</span><span class="albo">або навпаки</span><span class="kod">FV 1/05/11/2026 Jan Kowalski</span></div>
       <div class="card"><span class="who">Комбінатор &#x1F913;</span><h3>Усе разом</h3><span class="kod">Jan Kowalski FV 1/05/11/2026 ul. Klonowa 12/1 pokój 3 czynsz za czerwiec</span></div>
     </div>
-    <p class="muted maly">При QR-коді призначення вписується саме.</p>
+    <p class="maly"><strong>Кожна з цих чотирьох форм підходить</strong> — оберіть ту, що вам зручніша. При QR-коді призначення вписується саме.</p>
+    <details class="card gotowka zle"><summary>Так не пишіть — погані приклади</summary>
+      <ul>
+        <li><span class="kod">Przelew</span>, <span class="kod">Czynsz</span>, <span class="kod">Opłata</span> (переказ, оренда, оплата) — лише одне слово, без імені та прізвища чи номера документа. Так можна лише тоді, коли ви платите зі свого рахунку (особи, на яку укладено договір) — з чужого рахунку ми не знаємо, чия це оплата.</li>
+        <li><span class="kod">Za pokój 3</span> (за кімнату 3) або <span class="kod">Listopad</span> (листопад) — те саме: так можна лише з вашого рахунку (особи, на яку укладено договір), з чужого ми не знаємо, чия це оплата.</li>
+        <li><span class="kod">Czynsz 7/12/2026</span> у шести переказах поспіль — номер документа скопійовано з попереднього переказу (напр. збереженого в банківському додатку). Щомісяця <strong>новий документ і новий номер</strong> — перепишіть його з актуального листа. Старий номер — проблема для бухгалтера: оплата потрапляє до чужого документа, і ми мусимо просити вас письмово пояснити, за що вона була. Якщо під рукою немає актуального номера, краще впишіть лише ім'я та прізвище.</li>
+        <li>За вас платить хтось інший (брат, друг, батьки) і вписує <strong>своє</strong> ім'я або нічого — тоді оплата надходить від чужого прізвища.</li>
+      </ul>
+      <p>Якщо за вас платить хтось інший, нехай впише <strong>ваше ім'я та прізвище</strong> (мешканця) або номер документа — не своє.</p>
+    </details>
   </div>
 
   <div class="sek" id="blik">
     <p class="eyebrow">Спосіб 1 · &#9733; Рекомендуємо</p>
-    <h2>BLIK на номер телефону</h2>
+    <h2><img class="blik-logo" src="/img/banki/blik.svg" alt="">BLIK на номер телефону</h2>
     <div class="uwaga"><strong>Спочатку перевірте продавця в документі</strong>
       BLIK на номер телефону стосується документів, де продавцем є KOPI Investments Sp. z o.o.
       Якщо продавцем у документі є власник квартири — платіть тільки на рахунок власника, вказаний у документі (найпростіше — <a href="#qr">QR-кодом</a>).</div>
     <div class="tel">
-      <div><div class="opis">Номер отримувача — KOPI Investments Sp. z o.o.</div><div class="nr">516 567 845</div></div>
+      <div><div class="opis">Отримувач</div><div class="odb">KOPI Investments Sp. z o.o.</div><div class="opis" style="margin-top:10px">Номер телефону отримувача</div><div class="nr">516 567 845</div></div>
       <button class="btn btn-ghost" type="button" data-kopiuj="516567845" data-ok="Скопійовано &#10003;">Копіювати номер</button>
     </div>
     <ol class="kroki">
       <li><span>Відкрийте банківський додаток і виберіть <strong>переказ на телефон</strong> („Przelew na telefon”, де — у таблиці нижче).</span></li>
-      <li><span>Введіть номер <strong>516 567 845</strong> — двічі перевірте, чи цифри збігаються.</span></li>
+      <li><span>Введіть номер <strong>516 567 845</strong> — двічі перевірте, чи цифри збігаються. Якщо додаток просить назву отримувача, впишіть <strong>KOPI Investments</strong>.</span></li>
       <li><span>Введіть суму з документа.</span></li>
       <li><span>У призначенні вкажіть одну з <a href="#tytul">чотирьох форм</a>.</span></li>
       <li><span>Підтвердьте в додатку (PIN або відбиток пальця).</span></li>
@@ -151,14 +171,15 @@
         <tr><td><a class="bank-logo" href="https://lp.bnpparibas.pl/plannapremie/Taryfa%20Prowizji%20i%20Op%C5%82at_01%2003%202026.pdf" rel="nofollow"><img src="/img/banki/bnp.png" alt="BNP Paribas" loading="lazy"></a><span class="dop">BNP Paribas (GOmobile)</span></td><td data-l="Як">Płatności → Przelew krajowy → Typ przelewu (тип переказу): Natychmiastowy</td><td data-l="Комісія">6 zł (Konto Otwarte na Ciebie)</td></tr>
         <tr><td><a class="bank-logo" href="https://static.credit-agricole.pl/asset/c/e/n/cennik-kont-indywidualni-16112026_37224.pdf" rel="nofollow"><img src="/img/banki/ca.png" alt="Credit Agricole" loading="lazy"></a><span class="dop">Credit Agricole</span></td><td data-l="Як">—</td><td data-l="Комісія">7 zł або абонемент 10 zł на місяць</td></tr>
         <tr><td><a class="bank-logo" href="https://www.bankmillennium.pl/delegate/managedfiles/21/latest" rel="nofollow"><img src="/img/banki/millennium.png" alt="Bank Millennium" loading="lazy"></a><span class="dop">Millennium</span></td><td data-l="Як">внизу форми: „Przelew natychmiastowy”</td><td data-l="Комісія">9,90 zł (Millennium 360°; старіший Konto 360°: 5 zł)</td></tr>
+        <tr><td>інші банки</td><td data-l="Як">шукайте у формі переказу опцію „natychmiastowy” (миттєвий) або „ekspresowy” (експрес)</td><td data-l="Комісія">перевірте в тарифі свого банку</td></tr>
       </tbody>
     </table>
     <p class="muted maly">Ліміти й комісії перевірено 27.11.2026 на сайтах і в тарифах банків. <strong>Банки їх змінюють</strong> — актуальні перевірте в тарифі або додатку свого банку. Комісія може залежати від типу рахунку.</p>
   </div>
 
   <div class="sek">
-    <div class="potw"><strong>Підтвердження оплати — тестуємо нову систему</strong>
-      <p>Часто (хоча ще не завжди) ви отримаєте від нас повідомлення, що ваша оплата надійшла — протягом кількох–кільканадцяти хвилин після її зарахування на наш банківський рахунок. Відсутність такого повідомлення не означає, що оплата не надійшла.</p></div>
+    <div class="potw"><strong>Ми повідомимо, що оплата надійшла — тестуємо нову систему</strong>
+      <p><strong>Вам не потрібно надсилати нам підтвердження переказу</strong> (напр. те, яке банк може надіслати отримувачу електронною поштою або SMS). Це ми напишемо вам: часто (хоча ще не завжди) ви отримаєте від нас повідомлення, що ваша оплата надійшла — навіть протягом кільканадцяти хвилин після її зарахування на наш банківський рахунок. Відсутність такого повідомлення не означає, що оплата не надійшла.</p></div>
   </div>
 
   <div class="sek">

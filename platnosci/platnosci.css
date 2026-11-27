@@ -59,6 +59,9 @@
 /* E — numer telefonu */
 .tel{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px 24px;margin-top:16px}
 .tel .opis{font-size:14px;color:var(--muted)}
+.tel .odb{font-size:clamp(20px,4.5vw,24px);font-weight:700;color:var(--ink);line-height:1.25}
+.blik-logo{height:34px;width:auto;display:block;margin:0 0 10px}
+h2 .blik-logo{display:inline-block;height:.9em;margin:0 10px 0 0;vertical-align:-.08em}
 .tel .nr{font-size:clamp(30px,7vw,40px);font-weight:800;letter-spacing:.02em;color:var(--brand);line-height:1.2}
 .tel button{font:inherit;font-size:15px;cursor:pointer;background:transparent}
 
@@ -90,6 +93,23 @@ a.bank-logo:hover img{border-color:var(--accent)}
 .dop{display:block;margin-top:4px;font-size:13px;font-weight:400;color:var(--muted)}
 .bank-logo img{height:28px;width:auto;max-width:120px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 6px;box-sizing:content-box}
 .bank-logo.ciemne img{background:#2870ED;border-color:#2870ED}
+
+/* Gotówka: poczta / Żabka — zwijana karta */
+.gotowka{padding:18px 22px;border-bottom:1px solid var(--line);margin-top:16px}
+.gotowka summary{font-size:17px;align-items:center}
+.gotowka-loga{display:inline-flex;gap:8px;margin-right:12px;vertical-align:middle}
+.gotowka-loga img{height:26px;width:auto;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 5px}
+@media (max-width:480px){.gotowka-loga{display:flex;margin:0 0 8px}}
+.gotowka:hover{transform:none;box-shadow:none}
+.gotowka p{color:var(--ink)}
+.gotowka .banki td:first-child{white-space:normal}
+.albo{display:block;margin:8px 0 -4px;font-size:13px;color:var(--muted)}
+.zle summary{color:#c0392b}
+.zle summary::after{color:#c0392b}
+@media (prefers-color-scheme:dark){.zle summary,.zle summary::after{color:#ff7a6b}}
+.zle ul{margin:12px 0 0;padding-left:20px}
+.zle li{margin:8px 0}
+.zle .kod{margin-top:0;padding:1px 7px;text-decoration:line-through;text-decoration-color:#c0392b}
 
 /* H — potwierdzenie wpłaty */
 .potw{background:color-mix(in srgb,var(--accent) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:16px;padding:18px 20px}

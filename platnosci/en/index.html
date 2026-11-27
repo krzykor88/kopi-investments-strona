@@ -27,7 +27,7 @@
       <div class="card pol">
         <span class="badge">&#9733; Recommended</span>
         <span class="eyebrow" style="margin:0">Method 1</span>
-        <a class="tyt" href="#blik"><h3>BLIK to a phone number</h3></a>
+        <a class="tyt" href="#blik"><img class="blik-logo" src="/img/banki/blik.svg" alt="BLIK"><h3>BLIK to a phone number</h3></a>
         <p class="tylko">Only when the seller on the document is KOPI Investments Sp. z o.o.</p>
         <p>Quick from your phone.</p>
         <div class="fakty"><span><b>instantly</b>also at weekends</span><span><b>0 zł</b>at most banks</span></div>
@@ -41,6 +41,17 @@
         <div class="pod"><a href="#qr">with the QR code on the document — the bank fills in the details</a><a href="#ekspres">express (instant) transfer — payment is due today</a></div>
       </div>
     </div>
+    <details class="card gotowka" id="gotowka"><summary><span><span class="gotowka-loga"><img src="/img/banki/poczta.svg" alt="Poczta Polska"><img src="/img/banki/zabka.svg" alt="Żabka"></span>Less common: cash at Poczta Polska (Polish Post) or at Żabka</span></summary>
+      <p>More expensive and slower than BLIK or a transfer — but possible. You pay cash into the <strong>account shown on the document</strong>, the same as for a regular transfer. Bring the document or the details written down: account number, recipient (the seller on the document), amount and title (one of the <a href="#tytul">four forms</a>). Check the account number on the confirmation and keep it.</p>
+      <table class="banki">
+        <thead><tr><th>Where</th><th>Fee</th><th>Money arrives</th></tr></thead>
+        <tbody>
+          <tr><td><a class="bank-logo" href="https://www.poczta-polska.pl/finanse/przekazy/wplata-na-rachunek-bankowy/wplata-standard/" rel="nofollow"><img src="/img/banki/poczta.svg" alt="Poczta Polska" loading="lazy"></a><span class="dop">Poczta Polska · „Wpłata Standard” at a post office</span></td><td data-l="Fee"><a href="https://www.poczta-polska.pl/wp-content/uploads/2026/03/Cennik-uslug-przekazu-pocztowego-oraz-przekazu-pienieznego-w-tym-na-rachunek-bankowy.pdf" rel="nofollow">6.20 zł up to 600 zł</a>; above 600 zł — 1.05% of the whole amount (e.g. 1,000 zł → 10.50 zł)</td><td data-l="Money arrives">1–2 business days</td></tr>
+          <tr><td><a class="bank-logo" href="https://www.zabka.pl/wygodne-uslugi/oplac-rachunki/" rel="nofollow"><img src="/img/banki/zabka.svg" alt="Żabka" loading="lazy"></a><span class="dop">Żabka · „Opłać rachunki” (pay bills) at the till</span></td><td data-l="Fee">1.99 zł up to 1,000 zł; above — 1.99 zł + 0.3% of the amount; at most about 1,000 euro per payment</td><td data-l="Money arrives">1–2 business days</td></tr>
+        </tbody>
+      </table>
+      <p>Our documents have no barcode, so at Żabka the cashier types the details in by hand. It takes longer, but <strong>it works</strong> — we have had payments made this way. The payment operators only warn that not every store accepts it. Fees according to the price lists of Poczta Polska (from 1.04.2026) and the payment operators at Żabka, as of 27.11.2026.</p>
+    </details>
   </div>
 
   <div class="sek" id="tytul">
@@ -49,25 +60,34 @@
     <div class="tyt4">
       <div class="card"><span class="who">Best for our accountant</span><h3>Just the document number</h3><span class="kod">FV 1/05/11/2026</span></div>
       <div class="card"><span class="who">Best for us</span><h3>Just your name and surname</h3><span class="kod">Jan Kowalski</span></div>
-      <div class="card pol"><span class="badge">&#9733; Recommended</span><span class="who">The perfect tenant &#x1F609;</span><h3>Name and surname + document number</h3><span class="kod">Jan Kowalski FV 1/05/11/2026</span></div>
+      <div class="card pol"><span class="badge">&#9733; Recommended</span><span class="who">The perfect tenant &#x1F609;</span><h3>Name and surname + document number</h3><span class="kod">Jan Kowalski FV 1/05/11/2026</span><span class="albo">or the other way round</span><span class="kod">FV 1/05/11/2026 Jan Kowalski</span></div>
       <div class="card"><span class="who">The overachiever &#x1F913;</span><h3>Everything at once</h3><span class="kod">Jan Kowalski FV 1/05/11/2026 ul. Klonowa 12/1 pokój 3 czynsz za czerwiec</span></div>
     </div>
-    <p class="muted maly">With the QR code the title fills in automatically.</p>
+    <p class="maly"><strong>Any of these four forms is fine</strong> — pick the one that suits you. With the QR code the title fills in automatically.</p>
+    <details class="card gotowka zle"><summary>Don't write it like this — bad examples</summary>
+      <ul>
+        <li><span class="kod">Przelew</span>, <span class="kod">Czynsz</span>, <span class="kod">Opłata</span> (transfer, rent, payment) — a single word, without your name or the document number. It only works if you pay from your own account (the person named in the contract) — from someone else's account we can't tell whose payment it is.</li>
+        <li><span class="kod">Za pokój 3</span> (for room 3) or <span class="kod">Listopad</span> (November) — same here: it only works from your own account (the person named in the contract); from someone else's we can't tell whose payment it is.</li>
+        <li><span class="kod">Czynsz 7/12/2026</span> in six transfers in a row — a document number copied from an earlier transfer (e.g. one saved in the banking app). Every month has <strong>a new document and a new number</strong> — copy it from the latest email. An old number is a problem for our accountant: the payment lands on the wrong document and we have to ask you to explain in writing what it was for. If you don't have the current number to hand, just your name and surname is better.</li>
+        <li>Someone else pays for you (a brother, a friend, a parent) and writes <strong>their own</strong> name or nothing — the payment then arrives under a stranger's name.</li>
+      </ul>
+      <p>If someone else pays for you, they should write <strong>your name and surname</strong> (the tenant's) or the document number — not their own.</p>
+    </details>
   </div>
 
   <div class="sek" id="blik">
     <p class="eyebrow">Method 1 · &#9733; Recommended</p>
-    <h2>BLIK to a phone number</h2>
+    <h2><img class="blik-logo" src="/img/banki/blik.svg" alt="">BLIK to a phone number</h2>
     <div class="uwaga"><strong>First check the seller on the document</strong>
       BLIK to a phone number applies to documents where the seller is KOPI Investments Sp. z o.o.
       If the seller on the document is the owner of the flat — pay only to the owner's account shown on the document (easiest with the <a href="#qr">QR code</a>).</div>
     <div class="tel">
-      <div><div class="opis">Recipient's number — KOPI Investments Sp. z o.o.</div><div class="nr">516 567 845</div></div>
+      <div><div class="opis">Recipient</div><div class="odb">KOPI Investments Sp. z o.o.</div><div class="opis" style="margin-top:10px">Recipient's phone number</div><div class="nr">516 567 845</div></div>
       <button class="btn btn-ghost" type="button" data-kopiuj="516567845" data-ok="Copied &#10003;">Copy number</button>
     </div>
     <ol class="kroki">
       <li><span>Open your banking app and choose <strong>transfer to phone</strong> („Przelew na telefon”; where — see the table below).</span></li>
-      <li><span>Type the number <strong>516 567 845</strong> — check twice that the digits are right.</span></li>
+      <li><span>Type the number <strong>516 567 845</strong> — check twice that the digits are right. If the app asks for the recipient's name, type <strong>KOPI Investments</strong>.</span></li>
       <li><span>Enter the amount from the document.</span></li>
       <li><span>In the title put one of the <a href="#tytul">four forms</a>.</span></li>
       <li><span>Confirm in the app (PIN or fingerprint).</span></li>
@@ -151,14 +171,15 @@
         <tr><td><a class="bank-logo" href="https://lp.bnpparibas.pl/plannapremie/Taryfa%20Prowizji%20i%20Op%C5%82at_01%2003%202026.pdf" rel="nofollow"><img src="/img/banki/bnp.png" alt="BNP Paribas" loading="lazy"></a><span class="dop">BNP Paribas (GOmobile)</span></td><td data-l="How">Płatności → Przelew krajowy → Typ przelewu (transfer type): Natychmiastowy</td><td data-l="Fee">6 zł (Konto Otwarte na Ciebie)</td></tr>
         <tr><td><a class="bank-logo" href="https://static.credit-agricole.pl/asset/c/e/n/cennik-kont-indywidualni-16112026_37224.pdf" rel="nofollow"><img src="/img/banki/ca.png" alt="Credit Agricole" loading="lazy"></a><span class="dop">Credit Agricole</span></td><td data-l="How">—</td><td data-l="Fee">7 zł or a 10 zł monthly subscription</td></tr>
         <tr><td><a class="bank-logo" href="https://www.bankmillennium.pl/delegate/managedfiles/21/latest" rel="nofollow"><img src="/img/banki/millennium.png" alt="Bank Millennium" loading="lazy"></a><span class="dop">Millennium</span></td><td data-l="How">at the bottom of the form: „Przelew natychmiastowy”</td><td data-l="Fee">9.90 zł (Millennium 360°; older Konto 360°: 5 zł)</td></tr>
+        <tr><td>other banks</td><td data-l="How">look on the transfer form for „natychmiastowy” (instant) or „ekspresowy” (express)</td><td data-l="Fee">check your bank's price list</td></tr>
       </tbody>
     </table>
     <p class="muted maly">Limits and fees checked on 27.11.2026 on the banks' websites and price lists. <strong>Banks change them</strong> — check the current ones in your bank's price list or app. The fee may depend on your account type.</p>
   </div>
 
   <div class="sek">
-    <div class="potw"><strong>Payment confirmation — we are testing a new system</strong>
-      <p>Often (though not yet always) you will get a message from us that your payment has reached us — within a few to about fifteen minutes of it being credited to our bank account. No message does not mean the payment has not arrived.</p></div>
+    <div class="potw"><strong>We'll let you know your payment arrived — we are testing a new system</strong>
+      <p><strong>You don't need to send us a transfer confirmation</strong> (e.g. the one your bank can email or text to the recipient). We will write to you instead: often (though not yet always) you will get a message from us that your payment has reached us — even within about fifteen minutes of it being credited to our bank account. No message does not mean the payment has not arrived.</p></div>
   </div>
 
   <div class="sek">

@@ -27,7 +27,7 @@
       <div class="card pol">
         <span class="badge">&#9733; Polecane</span>
         <span class="eyebrow" style="margin:0">Sposób 1</span>
-        <a class="tyt" href="#blik"><h3>BLIK na telefon</h3></a>
+        <a class="tyt" href="#blik"><img class="blik-logo" src="/img/banki/blik.svg" alt="BLIK"><h3>BLIK na telefon</h3></a>
         <p class="tylko">Tylko gdy sprzedawcą na dokumencie jest KOPI Investments Sp. z o.o.</p>
         <p>Szybko z telefonu.</p>
         <div class="fakty"><span><b>od razu</b>także w weekend</span><span><b>0 zł</b>w większości banków</span></div>
@@ -41,6 +41,17 @@
         <div class="pod"><a href="#qr">kodem QR z dokumentu — bank sam wpisze dane</a><a href="#ekspres">przelew ekspresowy (natychmiastowy) — termin jest dziś</a></div>
       </div>
     </div>
+    <details class="card gotowka" id="gotowka"><summary><span><span class="gotowka-loga"><img src="/img/banki/poczta.svg" alt="Poczta Polska"><img src="/img/banki/zabka.svg" alt="Żabka"></span>Rzadziej: gotówką na Poczcie Polskiej lub w Żabce</span></summary>
+      <p>Drożej i wolniej niż BLIK czy przelew — ale da się. Wpłacasz gotówkę na <strong>rachunek z dokumentu</strong>, ten sam co przy zwykłym przelewie. Miej przy sobie dokument albo zapisane dane: numer rachunku, odbiorca (sprzedawca z dokumentu), kwota i tytuł (jedna z <a href="#tytul">czterech form</a>). Sprawdź numer rachunku na potwierdzeniu i zachowaj je.</p>
+      <table class="banki">
+        <thead><tr><th>Gdzie</th><th>Opłata</th><th>Pieniądze u nas</th></tr></thead>
+        <tbody>
+          <tr><td><a class="bank-logo" href="https://www.poczta-polska.pl/finanse/przekazy/wplata-na-rachunek-bankowy/wplata-standard/" rel="nofollow"><img src="/img/banki/poczta.svg" alt="Poczta Polska" loading="lazy"></a><span class="dop">Poczta Polska · „Wpłata Standard” w urzędzie pocztowym</span></td><td data-l="Opłata"><a href="https://www.poczta-polska.pl/wp-content/uploads/2026/03/Cennik-uslug-przekazu-pocztowego-oraz-przekazu-pienieznego-w-tym-na-rachunek-bankowy.pdf" rel="nofollow">6,20 zł do 600 zł</a>; powyżej 600 zł — 1,05% całej kwoty (np. 1 000 zł → 10,50 zł)</td><td data-l="Pieniądze u nas">1–2 dni robocze</td></tr>
+          <tr><td><a class="bank-logo" href="https://www.zabka.pl/wygodne-uslugi/oplac-rachunki/" rel="nofollow"><img src="/img/banki/zabka.svg" alt="Żabka" loading="lazy"></a><span class="dop">Żabka · „Opłać rachunki” przy kasie</span></td><td data-l="Opłata">1,99 zł do 1 000 zł; powyżej — 1,99 zł + 0,3% kwoty; najwyżej ok. 1 000 euro w jednej wpłacie</td><td data-l="Pieniądze u nas">1–2 dni robocze</td></tr>
+        </tbody>
+      </table>
+      <p>Nasze dokumenty nie mają kodu kreskowego, więc w Żabce kasjer wpisze dane ręcznie. Trwa to dłużej, ale <strong>da się</strong> — u nas też zdarzały się takie wpłaty. Operatorzy płatności zastrzegają tylko, że nie każdy sklep to przyjmuje. Opłaty według cenników Poczty Polskiej (od 1.04.2026) i operatorów płatności w Żabce, stan na 27.11.2026.</p>
+    </details>
   </div>
 
   <div class="sek" id="tytul">
@@ -49,25 +60,34 @@
     <div class="tyt4">
       <div class="card"><span class="who">Najlepsze dla księgowego</span><h3>Sam numer dokumentu</h3><span class="kod">FV 1/05/11/2026</span></div>
       <div class="card"><span class="who">Najlepsze dla nas</span><h3>Samo imię i nazwisko</h3><span class="kod">Jan Kowalski</span></div>
-      <div class="card pol"><span class="badge">&#9733; Polecane</span><span class="who">Idealny lokator &#x1F609;</span><h3>Imię i nazwisko + numer dokumentu</h3><span class="kod">Jan Kowalski FV 1/05/11/2026</span></div>
+      <div class="card pol"><span class="badge">&#9733; Polecane</span><span class="who">Idealny lokator &#x1F609;</span><h3>Imię i nazwisko + numer dokumentu</h3><span class="kod">Jan Kowalski FV 1/05/11/2026</span><span class="albo">albo odwrotnie</span><span class="kod">FV 1/05/11/2026 Jan Kowalski</span></div>
       <div class="card"><span class="who">Kombinator &#x1F913;</span><h3>Wszystko naraz</h3><span class="kod">Jan Kowalski FV 1/05/11/2026 ul. Klonowa 12/1 pokój 3 czynsz za czerwiec</span></div>
     </div>
-    <p class="muted maly">Przy kodzie QR tytuł wpisuje się sam.</p>
+    <p class="maly"><strong>Każda z tych czterech form jest dobra</strong> — wybierz tę, która Ci pasuje. Przy kodzie QR tytuł wpisuje się sam.</p>
+    <details class="card gotowka zle"><summary>Tak nie wpisuj — złe przykłady</summary>
+      <ul>
+        <li><span class="kod">Przelew</span>, <span class="kod">Czynsz</span>, <span class="kod">Opłata</span> — samo słowo, bez imienia i nazwiska ani numeru dokumentu. Ujdzie tylko wtedy, gdy płacisz ze swojego konta (osoby, na którą jest umowa) — z cudzego konta nie wiemy, czyja to wpłata.</li>
+        <li><span class="kod">Za pokój 3</span> albo <span class="kod">Listopad</span> — to samo: ujdzie tylko z Twojego konta (osoby, na którą jest umowa), z cudzego nie wiemy, czyja to wpłata.</li>
+        <li><span class="kod">Czynsz 7/12/2026</span> w sześciu przelewach z rzędu — numer dokumentu skopiowany z poprzedniego przelewu (np. zapisanego w aplikacji banku). Każdy miesiąc ma <strong>nowy dokument i nowy numer</strong> — przepisz go z aktualnego maila. Stary numer to kłopot dla księgowego: wpłata trafia do złego dokumentu i musimy Cię prosić o pisemne wyjaśnienie, za co była. Jeśli nie masz pod ręką aktualnego numeru, lepiej wpisz samo imię i nazwisko.</li>
+        <li>Płaci za Ciebie ktoś inny (brat, kolega, rodzic) i wpisuje <strong>swoje</strong> imię albo nic — wtedy wpłata przychodzi z obcego nazwiska.</li>
+      </ul>
+      <p>Jeśli płaci za Ciebie ktoś inny, niech wpisze <strong>Twoje imię i nazwisko</strong> (lokatora) albo numer dokumentu — nie swoje.</p>
+    </details>
   </div>
 
   <div class="sek" id="blik">
     <p class="eyebrow">Sposób 1 · &#9733; Polecane</p>
-    <h2>BLIK na telefon</h2>
+    <h2><img class="blik-logo" src="/img/banki/blik.svg" alt="">BLIK na telefon</h2>
     <div class="uwaga"><strong>Najpierw sprawdź sprzedawcę na dokumencie</strong>
       BLIK na telefon dotyczy dokumentów, na których sprzedawcą jest KOPI Investments Sp. z o.o.
       Jeśli na dokumencie sprzedawcą jest właściciel mieszkania — płać wyłącznie na rachunek właściciela z dokumentu (najprościej <a href="#qr">kodem QR</a>).</div>
     <div class="tel">
-      <div><div class="opis">Numer odbiorcy — KOPI Investments Sp. z o.o.</div><div class="nr">516 567 845</div></div>
+      <div><div class="opis">Odbiorca</div><div class="odb">KOPI Investments Sp. z o.o.</div><div class="opis" style="margin-top:10px">Numer telefonu odbiorcy</div><div class="nr">516 567 845</div></div>
       <button class="btn btn-ghost" type="button" data-kopiuj="516567845" data-ok="Skopiowano &#10003;">Kopiuj numer</button>
     </div>
     <ol class="kroki">
       <li><span>Otwórz aplikację banku i wybierz <strong>przelew na telefon</strong> (gdzie — w tabeli niżej).</span></li>
-      <li><span>Wpisz numer <strong>516 567 845</strong> — sprawdź dwa razy, czy cyfry się zgadzają.</span></li>
+      <li><span>Wpisz numer <strong>516 567 845</strong> — sprawdź dwa razy, czy cyfry się zgadzają. Jeśli aplikacja prosi o nazwę odbiorcy, wpisz <strong>KOPI Investments</strong>.</span></li>
       <li><span>Wpisz kwotę z dokumentu.</span></li>
       <li><span>W tytule wpisz jedną z <a href="#tytul">czterech form</a>.</span></li>
       <li><span>Zatwierdź w aplikacji (PIN albo odcisk palca).</span></li>
@@ -149,14 +169,15 @@
         <tr><td><a class="bank-logo" href="https://lp.bnpparibas.pl/plannapremie/Taryfa%20Prowizji%20i%20Op%C5%82at_01%2003%202026.pdf" rel="nofollow"><img src="/img/banki/bnp.png" alt="BNP Paribas" loading="lazy"></a><span class="dop">BNP Paribas (GOmobile)</span></td><td data-l="Jak">Płatności → Przelew krajowy → Typ przelewu: Natychmiastowy</td><td data-l="Opłata">6 zł (Konto Otwarte na Ciebie)</td></tr>
         <tr><td><a class="bank-logo" href="https://static.credit-agricole.pl/asset/c/e/n/cennik-kont-indywidualni-16112026_37224.pdf" rel="nofollow"><img src="/img/banki/ca.png" alt="Credit Agricole" loading="lazy"></a><span class="dop">Credit Agricole</span></td><td data-l="Jak">—</td><td data-l="Opłata">7 zł albo abonament 10 zł miesięcznie</td></tr>
         <tr><td><a class="bank-logo" href="https://www.bankmillennium.pl/delegate/managedfiles/21/latest" rel="nofollow"><img src="/img/banki/millennium.png" alt="Bank Millennium" loading="lazy"></a><span class="dop">Millennium</span></td><td data-l="Jak">na dole formularza: „Przelew natychmiastowy”</td><td data-l="Opłata">9,90 zł (Millennium 360°; starsze Konto 360°: 5 zł)</td></tr>
+        <tr><td>inne banki</td><td data-l="Jak">szukaj na formularzu przelewu opcji „natychmiastowy” albo „ekspresowy”</td><td data-l="Opłata">sprawdź w cenniku swojego banku</td></tr>
       </tbody>
     </table>
     <p class="muted maly">Limity i opłaty sprawdzone 27.11.2026 na stronach i w cennikach banków. <strong>Banki je zmieniają</strong> — aktualne sprawdzisz w cenniku albo aplikacji swojego banku. Opłata może zależeć od rodzaju konta.</p>
   </div>
 
   <div class="sek">
-    <div class="potw"><strong>Potwierdzenie wpłaty — testujemy nowy system</strong>
-      <p>Często (choć jeszcze nie zawsze) dostaniesz od nas wiadomość, że Twoja wpłata do nas dotarła — w ciągu kilku do kilkunastu minut od jej zaksięgowania na naszym rachunku bankowym. Brak takiej wiadomości nie oznacza, że wpłata nie doszła.</p></div>
+    <div class="potw"><strong>Damy Ci znać, że wpłata doszła — testujemy nowy system</strong>
+      <p><strong>Nie musisz wysyłać nam potwierdzenia przelewu</strong> (np. tego, które bank może wysłać mailem albo SMS-em do odbiorcy). To my napiszemy do Ciebie: często (choć jeszcze nie zawsze) dostaniesz od nas wiadomość, że Twoja wpłata do nas dotarła — nawet w ciągu kilkunastu minut od jej zaksięgowania na naszym rachunku bankowym. Brak takiej wiadomości nie oznacza, że wpłata nie doszła.</p></div>
   </div>
 
   <div class="sek">
