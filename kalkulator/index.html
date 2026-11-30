@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kalkulator — wcześniejsze zakończenie najmu · KOPI Investments</title>
+<!--
+  Kalkulator wcześniejszego zakończenia najmu (30.11.2026). Strona ukryta: noindex, poza menu, bez linków z innych stron.
+  Repo publiczne => ŻADNYCH nazwisk ani adresów. Liczby przychodzą z adresu po „#”
+  (nie trafiają do serwera ani do licznika odwiedzin), np.:
+  /kalkulator/#stawka=1500&kaucja=1600&oplata=2000&sufit=3875&od=2026-12-01&ostatni=2026-12-31&w2=3875&w3=3950
+  Bez parametrów — przykład z wartościami domyślnymi niżej.
+-->
+<style>
+:root{--bg:#faf8f5;--surface:#fff;--ink:#1c2430;--muted:#5f6b7a;--brand:#1f3a5f;--accent:#c08a4b;--line:#e8e3dc;--ok:#2f6f4f}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--surface:#1b1e23;--ink:#eceae6;--muted:#a3abb6;--brand:#9cbbe3;--accent:#d7a46a;--line:#2a2e35;--ok:#7fc4a0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.kk-wrap{max-width:860px;margin:0 auto;padding:40px 20px 80px}
+.kk-logo{font-weight:700;color:var(--brand);letter-spacing:-.02em;font-size:20px}
+.kk-nad{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin:36px 0 4px}
+h1{font-size:clamp(28px,4.5vw,42px);letter-spacing:-.02em;line-height:1.15;margin:0 0 12px;color:var(--brand)}
+.kk-lead{color:var(--muted);margin:0 0 28px}
+.kk-karta{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.kk-suwak-opis{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.kk-data{font-size:clamp(22px,3.2vw,30px);font-weight:700;letter-spacing:-.02em}
+.kk-dni{color:var(--muted);font-size:15px}
+input[type=range]{width:100%;margin:18px 0 6px;accent-color:var(--accent);height:28px}
+.kk-skala{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.kk-oferty{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+@media (max-width:640px){.kk-oferty{grid-template-columns:1fr}}
+.kk-oferta{border:2px solid var(--line);border-radius:16px;padding:20px;position:relative;transition:border-color .2s}
+.kk-oferta.kk-lepsza{border-color:var(--ok)}
+.kk-znacznik{position:absolute;top:-12px;right:16px;background:var(--ok);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;display:none}
+@media (prefers-color-scheme:dark){.kk-znacznik{color:#121417}}
+.kk-lepsza .kk-znacznik{display:block}
+.kk-oferta h3{margin:0;font-size:19px;color:var(--brand)}
+.kk-oferta p.kk-pod{margin:2px 0 14px;color:var(--muted);font-size:15px}
+.kk-kwota{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.kk-kwota small{font-size:15px;font-weight:400;color:var(--muted);display:block;letter-spacing:0}
+table.kk-rozb{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+.kk-rozb td{padding:3px 0;border-top:1px solid var(--line)}
+.kk-rozb td:last-child{text-align:right;white-space:nowrap}
+.kk-rozb tr.kk-suma td{font-weight:700}
+.kk-porown{margin-top:22px}
+.kk-pasek{display:grid;grid-template-columns:150px 1fr 110px;align-items:center;gap:10px;font-size:15px;margin:6px 0}
+@media (max-width:640px){.kk-pasek{grid-template-columns:96px 1fr 92px}}
+.kk-tor{background:var(--line);border-radius:999px;height:12px;overflow:hidden}
+.kk-wyp{height:100%;border-radius:999px;background:var(--muted);transition:width .25s}
+.kk-wyp.a{background:var(--brand)}.kk-wyp.b{background:var(--accent)}
+.kk-pasek span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.kk-uwagi{color:var(--muted);font-size:15px;margin-top:26px}
+.kk-uwagi li{margin:4px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="kk-wrap">
+  <div class="kk-logo">KOPI Investments</div>
+  <div class="kk-nad">Wcześniejsze zakończenie najmu</div>
+  <h1>Policz, która propozycja jest dla Pana lepsza</h1>
+  <p class="kk-lead">Przesuń suwak na dzień, w którym — Pana zdaniem — wprowadzi się nowy lokator.
+  Kalkulator pokaże, ile wyniesie dopłata w ofercie A i w ofercie B. Kaucja jest już odjęta.</p>
+
+  <div class="kk-karta">
+    <div class="kk-suwak-opis">
+      <div><div class="kk-dni">Nowy lokator wprowadza się</div><div class="kk-data" id="kk-data">—</div></div>
+      <div class="kk-dni" id="kk-pusty">—</div>
+    </div>
+    <input type="range" id="kk-suwak" min="0" max="90" value="20" aria-label="Dzień wprowadzenia się nowego lokatora">
+    <div class="kk-skala"><span id="kk-skala-od">—</span><span id="kk-skala-sr">—</span><span id="kk-skala-do">—</span></div>
+
+    <div class="kk-oferty">
+      <div class="kk-oferta" id="kk-ofA">
+        <span class="kk-znacznik">korzystniejsza</span>
+        <h3>Oferta A — stała kwota</h3>
+        <p class="kk-pod">Umowa kończy się <span id="kk-ostatni">—</span>. Kwota nie zależy od tego, kiedy znajdziemy lokatora.</p>
+        <div class="kk-kwota" id="kk-A">—<small>do dopłaty</small></div>
+        <table class="kk-rozb" id="kk-rozbA"></table>
+      </div>
+      <div class="kk-oferta" id="kk-ofB">
+        <span class="kk-znacznik">korzystniejsza</span>
+        <h3>Oferta B — do dnia nowego lokatora</h3>
+        <p class="kk-pod">Płaci Pan tylko do dnia przed wprowadzeniem się nowej osoby, nigdy więcej niż <span id="kk-sufit">—</span> łącznie.</p>
+        <div class="kk-kwota" id="kk-B">—<small>do dopłaty</small></div>
+        <table class="kk-rozb" id="kk-rozbB"></table>
+      </div>
+    </div>
+
+    <div class="kk-porown">
+      <div class="kk-dni" style="margin-bottom:6px">Łącznie do zapłaty (przed odjęciem kaucji)</div>
+      <div class="kk-pasek"><span>Oferta A</span><div class="kk-tor"><div class="kk-wyp a" id="kk-pA"></div></div><span id="kk-tA">—</span></div>
+      <div class="kk-pasek"><span>Oferta B</span><div class="kk-tor"><div class="kk-wyp b" id="kk-pB"></div></div><span id="kk-tB">—</span></div>
+      <div class="kk-pasek"><span>Wariant 2 z umowy</span><div class="kk-tor"><div class="kk-wyp" id="kk-pW2"></div></div><span id="kk-tW2">—</span></div>
+      <div class="kk-pasek"><span>Wariant 3 z umowy</span><div class="kk-tor"><div class="kk-wyp" id="kk-pW3"></div></div><span id="kk-tW3">—</span></div>
+    </div>
+  </div>
+
+  <ul class="kk-uwagi">
+    <li>Czynsz i media liczymy proporcjonalnie do liczby dni w miesiącu.</li>
+    <li>Porozumienie wymaga formy pisemnej — podpisu własnoręcznego na dwóch egzemplarzach.</li>
+    <li>Kalkulator nie zapisuje ani nie wysyła żadnych danych — liczy wyłącznie w Pana przeglądarce.</li>
+  </ul>
+</div>
+
+<script>
+/*LOGIKA*/
+var DOMYSLNE = {stawka: 1500, kaucja: 1600, oplata: 2000, sufit: 3875, od: "2026-12-01", ostatni: "2026-12-31", w2: 3875, w3: 3950, dni: 90};
+
+function parametry(hash) {
+  var p = {};
+  for (var k in DOMYSLNE) p[k] = DOMYSLNE[k];
+  String(hash || "").replace(/^#/, "").split("&").forEach(function (para) {
+    var kv = para.split("=");
+    if (kv.length !== 2 || !(kv[0] in DOMYSLNE)) return;
+    var v = decodeURIComponent(kv[1]);
+    if (typeof DOMYSLNE[kv[0]] === "number") { v = Number(v.replace(",", ".")); if (!isFinite(v) || v < 0) return; }
+    else if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
+    p[kv[0]] = v;
+  });
+  return p;
+}
+
+function dataUTC(s) { var a = s.split("-"); return new Date(Date.UTC(+a[0], +a[1] - 1, +a[2])); }
+function dniWMiesiacu(d) { return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate(); }
+function gr(x) { return Math.round(x * 100) / 100; }
+
+// Czynsz i media od dnia „od” do dnia PRZED „nowy” (nowy = od + przesuniecie dni), proporcjonalnie w każdym miesiącu.
+function czynszDo(p, przesuniecie) {
+  var d = dataUTC(p.od), suma = 0;
+  for (var i = 0; i < przesuniecie; i++) {
+    suma += p.stawka / dniWMiesiacu(d);
+    d = new Date(d.getTime() + 86400000);
+  }
+  return gr(suma);
+}
+
+function oblicz(p, przesuniecie) {
+  var miesiacA = czynszDo(p, Math.round((dataUTC(p.ostatni) - dataUTC(p.od)) / 86400000) + 1);
+  var razemA = gr(miesiacA + p.oplata);
+  var czynszB = czynszDo(p, przesuniecie);
+  var razemBbez = gr(czynszB + p.oplata);
+  var razemB = Math.min(razemBbez, p.sufit);
+  return {
+    nowy: new Date(dataUTC(p.od).getTime() + przesuniecie * 86400000),
+    miesiacA: miesiacA, razemA: razemA, doplataA: gr(razemA - p.kaucja),
+    czynszB: czynszB, razemB: gr(razemB), sufitDziala: razemBbez > p.sufit, doplataB: gr(razemB - p.kaucja),
+    lepsza: razemB < razemA ? "B" : (razemA < razemB ? "A" : "="),
+    w2: p.w2, w3: p.w3
+  };
+}
+/*KONIEC*/
+
+if (typeof document !== "undefined") {
+  var P = parametry(location.hash);
+  var zl = function (x) { return x.toLocaleString("pl-PL", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " zł"; };
+  var dzien = function (d) { return d.toLocaleDateString("pl-PL", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"}); };
+  var krotko = function (d) { return d.toLocaleDateString("pl-PL", {day: "numeric", month: "short", timeZone: "UTC"}); };
+  var $ = function (id) { return document.getElementById(id); };
+  var s = $("kk-suwak");
+  s.max = P.dni;
+  var od = dataUTC(P.od);
+  $("kk-skala-od").textContent = krotko(od);
+  $("kk-skala-sr").textContent = krotko(new Date(od.getTime() + Math.round(P.dni / 2) * 86400000));
+  $("kk-skala-do").textContent = krotko(new Date(od.getTime() + P.dni * 86400000));
+  $("kk-ostatni").textContent = dzien(dataUTC(P.ostatni));
+  $("kk-sufit").textContent = zl(P.sufit);
+  var wiersz = function (a, b, suma) { return "<tr" + (suma ? ' class="kk-suma"' : "") + "><td>" + a + "</td><td>" + b + "</td></tr>"; };
+
+  var odswiez = function () {
+    var n = +s.value, w = oblicz(P, n);
+    $("kk-data").textContent = dzien(w.nowy);
+    $("kk-pusty").textContent = n === 0 ? "od razu" : "pokój pusty przez " + n + (n === 1 ? " dzień" : " dni");
+    $("kk-A").firstChild.nodeValue = zl(w.doplataA);
+    $("kk-B").firstChild.nodeValue = zl(w.doplataB);
+    $("kk-rozbA").innerHTML = wiersz("czynsz i media do " + krotko(dataUTC(P.ostatni)), zl(w.miesiacA)) +
+      wiersz("opłata za rozwiązanie umowy", zl(P.oplata)) + wiersz("minus kaucja", "−" + zl(P.kaucja)) + wiersz("do dopłaty", zl(w.doplataA), true);
+    $("kk-rozbB").innerHTML = (w.sufitDziala
+      ? wiersz("łącznie (gwarancja — nie więcej niż wariant 2)", zl(w.razemB))
+      : wiersz("czynsz i media za " + n + " dni", zl(w.czynszB)) + wiersz("opłata za rozwiązanie umowy", zl(P.oplata))) +
+      wiersz("minus kaucja", "−" + zl(P.kaucja)) + wiersz("do dopłaty", zl(w.doplataB), true);
+    $("kk-ofA").classList.toggle("kk-lepsza", w.lepsza === "A");
+    $("kk-ofB").classList.toggle("kk-lepsza", w.lepsza === "B");
+    var max = Math.max(w.razemA, w.razemB, w.w2, w.w3);
+    [["A", w.razemA], ["B", w.razemB], ["W2", w.w2], ["W3", w.w3]].forEach(function (e) {
+      $("kk-p" + e[0]).style.width = (100 * e[1] / max) + "%";
+      $("kk-t" + e[0]).textContent = zl(e[1]);
+    });
+  };
+  s.addEventListener("input", odswiez);
+  odswiez();
+}
+</script>
+<script src="/licznik.js" defer></script>
+</body>
+</html>
