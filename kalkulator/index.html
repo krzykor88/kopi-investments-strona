@@ -10,6 +10,7 @@
   Repo publiczne => ŻADNYCH nazwisk ani adresów. Liczby przychodzą z adresu po „#”
   (nie trafiają do serwera ani do licznika odwiedzin), np.:
   /kalkulator/#stawka=1500&kaucja=1600&oplata=2000&sufit=3875&od=2026-12-01&ostatni=2026-12-31&w2=3875&w3=3950
+  Opłata w ofercie B inna niż w A: dodać &oplataB=2500 (bez niej B ma tę samą opłatę co A).
   Bez parametrów — przykład z wartościami domyślnymi niżej.
 -->
 <style>
@@ -106,7 +107,9 @@ table.kk-rozb{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px
 
 <script>
 /*LOGIKA*/
-var DOMYSLNE = {stawka: 1500, kaucja: 1600, oplata: 2000, sufit: 3875, od: "2026-12-01", ostatni: "2026-12-31", w2: 3875, w3: 3950, dni: 90};
+// oplataB: opłata w ofercie B, gdy inna niż w A (−1 = taka sama jak „oplata”; dodane 03.12.2026).
+var DOMYSLNE = {stawka: 1500, kaucja: 1600, oplata: 2000, oplataB: -1, sufit: 3875, od: "2026-12-01", ostatni: "2026-12-31", w2: 3875, w3: 3950, dni: 90};
+function oplataB(p) { return p.oplataB >= 0 ? p.oplataB : p.oplata; }
 
 function parametry(hash) {
   var p = {};
@@ -140,7 +143,7 @@ function oblicz(p, przesuniecie) {
   var miesiacA = czynszDo(p, Math.round((dataUTC(p.ostatni) - dataUTC(p.od)) / 86400000) + 1);
   var razemA = gr(miesiacA + p.oplata);
   var czynszB = czynszDo(p, przesuniecie);
-  var razemBbez = gr(czynszB + p.oplata);
+  var razemBbez = gr(czynszB + oplataB(p));
   var razemB = Math.min(razemBbez, p.sufit);
   return {
     nowy: new Date(dataUTC(p.od).getTime() + przesuniecie * 86400000),
@@ -178,7 +181,7 @@ if (typeof document !== "undefined") {
       wiersz("opłata za rozwiązanie umowy", zl(P.oplata)) + wiersz("minus kaucja", "−" + zl(P.kaucja)) + wiersz("do dopłaty", zl(w.doplataA), true);
     $("kk-rozbB").innerHTML = (w.sufitDziala
       ? wiersz("łącznie (gwarancja — nie więcej niż wariant 2)", zl(w.razemB))
-      : wiersz("czynsz i media za " + n + " dni", zl(w.czynszB)) + wiersz("opłata za rozwiązanie umowy", zl(P.oplata))) +
+      : wiersz("czynsz i media za " + n + " dni", zl(w.czynszB)) + wiersz("opłata za rozwiązanie umowy", zl(oplataB(P)))) +
       wiersz("minus kaucja", "−" + zl(P.kaucja)) + wiersz("do dopłaty", zl(w.doplataB), true);
     $("kk-ofA").classList.toggle("kk-lepsza", w.lepsza === "A");
     $("kk-ofB").classList.toggle("kk-lepsza", w.lepsza === "B");
