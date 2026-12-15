@@ -127,6 +127,8 @@ function formularze() {
 }
 
 function obsluzFormularz(f, sprawdzPola, podziekowanie) {
+  // Czas wypełniania liczymy zegarem przeglądarki, który nie zależy od godziny ustawionej w urządzeniu.
+  const otwarto = performance.now();
   f.t0.value = String(Date.now());
   const msg = f.querySelector('.form-msg');
   const btn = f.querySelector('button[type=submit]');
@@ -149,7 +151,13 @@ function obsluzFormularz(f, sprawdzPola, podziekowanie) {
     btn.disabled = true;
     pokaz('Wysyłam…');
     try {
-      const odp = await fetch(f.dataset.endpoint, { method: 'POST', body: new URLSearchParams(new FormData(f)) });
+      // Serwer odrzuca po cichu wysłane przed upływem 3 s (boty) — szybki człowiek z autouzupełnianiem chwilę poczeka.
+      // Pętla, bo po uśpieniu telefonu jeden odczekany timer nie gwarantuje, że pomiar doszedł do progu.
+      let ms;
+      while ((ms = performance.now() - otwarto) < 3200) await new Promise(r => setTimeout(r, 3200 - ms));
+      const tresc = new URLSearchParams(new FormData(f));
+      tresc.append('ms', String(Math.round(ms)));
+      const odp = await fetch(f.dataset.endpoint, { method: 'POST', body: tresc });
       const wynik = await odp.json();
       if (wynik.ok) {
         f.classList.add('sent');
