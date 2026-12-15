@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<title>Przedłużenie umowy najmu · KOPI Investments</title>
+<!--
+  Odpowiedź lokatora na pytanie o przedłużenie umowy (15.12.2026). Strona ukryta: noindex, poza menu.
+  Wejście z przycisku w mailu: /przedluzenie/#tak.<klucz> albo #nie.<klucz>. Klucz jest po „#”, więc nie trafia do serwera.
+  CELOWO BEZ licznik.js i bez zasobów z obcych domen. Repo publiczne: żadnych nazwisk ani adresów.
+  Samo otwarcie niczego nie zapisuje. Teksty z kanału wyłącznie przez textContent.
+-->
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef1f6;color:#15202b;font:14px/21px Arial,Helvetica,sans-serif;padding:28px 12px}
+.nad{text-align:center;font-size:11px;letter-spacing:.14em;color:#5b6876;padding-bottom:12px}
+.k{max-width:520px;margin:0 auto;background:#fff;border:1px solid #e3e8ef;border-radius:10px;padding:26px 28px;color:#5b6876}
+.pl{width:max-content;margin:0 auto;background:#e8f0fb;color:#1f4e8c;font-size:11px;font-weight:bold;letter-spacing:.08em;padding:5px 12px;border-radius:4px}
+h1{font-size:22px;line-height:28px;text-align:center;color:#15202b;margin:14px 0 8px}
+h1:focus{outline:none}
+h2,legend{font-size:14px;line-height:21px;font-weight:bold;color:#15202b;margin:18px 0 6px;padding:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.sr{text-align:center;margin:0 0 8px}
+.o{display:flex;gap:10px;align-items:flex-start;border:1px solid #e3e8ef;border-radius:8px;padding:10px 14px;margin-top:8px;color:#15202b;cursor:pointer}
+.o:focus-within{border-color:#1f4e8c}
+.o input{margin:3px 0 0;flex:none;accent-color:#1f4e8c}
+.w{margin:0 0 4px 18px;padding:8px 0 0 14px;border-left:3px solid #c9d8ee}
+.q{font-size:13px;font-weight:bold;color:#15202b}
+.i{background:#e8f0fb;border-radius:8px;padding:14px 16px;margin-top:18px;font-size:13px;line-height:20px;color:#26507f}
+.i .o{background:#fff;margin:0}
+.i table{width:100%;border-collapse:collapse;margin:8px 0 10px}
+.i td{padding:6px 0;border-bottom:1px solid #c9d8ee;color:#15202b}
+.i td+td{text-align:right;font-weight:bold;white-space:nowrap;padding-left:10px}
+.p{margin-top:10px;font-size:11px;line-height:16px;color:#5b6876}
+textarea{width:100%;border:1px solid #c3ccd8;border-radius:8px;padding:10px;font:16px/22px Arial,Helvetica,sans-serif;color:#15202b}
+textarea:focus{outline:2px solid #1f4e8c;outline-offset:-1px}
+button{font:inherit;cursor:pointer}
+.b{display:block;width:100%;background:#1f4e8c;color:#fff;font-weight:bold;border:0;border-radius:6px;padding:13px;margin-top:18px}
+.b:disabled{opacity:.6;cursor:default}
+.z{display:block;margin:14px auto 0;background:none;border:0;padding:6px;color:#1f4e8c;text-decoration:underline}
+.b:focus-visible,.z:focus-visible{outline:3px solid #8fb3e0;outline-offset:2px}
+.m{background:#fff6e5;border-radius:8px;padding:10px 14px;color:#6b4700;margin:12px 0 0}
+.blad{color:#a32020;font-weight:bold;margin:14px 0 0}
+.stopka{text-align:center;font-size:13px;margin:20px 0 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="nad">KOPI INVESTMENTS</div>
+<main class="k">
+  <div class="pl" id="plakietka">UMOWA NAJMU</div>
+  <h1 id="naglowek" tabindex="-1">Chwileczkę…</h1>
+  <p class="sr" id="opis" role="status">Wczytujemy pytanie o umowę.</p>
+  <button type="button" class="b" id="ponow" hidden>Spróbuj jeszcze raz</button>
+  <noscript><p class="sr">Ta strona potrzebuje włączonego JavaScriptu. Można też po prostu odpisać na naszego maila.</p></noscript>
+
+  <form id="formularz" novalidate hidden><fieldset id="pola">
+    <div class="m" id="juz" hidden></div>
+
+    <div id="czesc-tak">
+      <fieldset id="okresy"><legend>Na jak długo?</legend></fieldset>
+      <div class="i" id="inflacja" hidden>
+        <b>A co z czynszem?</b>
+        <table id="tabelka">
+          <tr><td>Obecny czynsz (bez mediów)</td><td id="inf-czynsz"></td></tr>
+          <tr><td id="inf-okres"></td><td id="inf-procent"></td></tr>
+          <tr><td>Czynsz po podwyżce o samą inflację</td><td id="inf-po"></td></tr>
+        </table>
+        <div><span id="inf-tekst"></span> <b id="inf-zastrz"></b> <span id="inf-ustalimy"></span></div>
+        <div class="p">Powyższe wyliczenie ma charakter wyłącznie informacyjny i nie stanowi oferty w rozumieniu art. 66 Kodeksu cywilnego. Umowa zostanie przedłużona dopiero po podpisaniu aneksu przez obie strony.</div>
+      </div>
+      <h2><label for="uwagi-tak">Uwagi (niekoniecznie)</label></h2>
+      <textarea id="uwagi-tak" rows="3" maxlength="1000"></textarea>
+    </div>
+
+    <div id="czesc-nie">
+      <fieldset id="powody"><legend id="pytanie-powod"></legend></fieldset>
+      <h2><label for="uwagi-nie">Co moglibyśmy poprawić? (niekoniecznie)</label></h2>
+      <textarea id="uwagi-nie" rows="3" maxlength="1000"></textarea>
+      <div class="i"><label class="o"><input type="checkbox" id="kontakt"> <b>Proszę o kontakt, jeśli macie coś, co lepiej mi odpowiada</b></label></div>
+    </div>
+
+    <p class="blad" id="blad" role="alert" hidden></p>
+    <button type="submit" class="b" id="wyslij">Wyślij odpowiedź</button>
+    <button type="button" class="z" id="zmien"></button>
+  </fieldset></form>
+  <p class="stopka">Pozdrawiamy<br><b>KOPI Investments Sp. z o.o.</b></p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var KANAL = 'https://script.google.com/macros/s/AKfycby098iUP1cipu3ZEF2v3LqKbIRj6LC_Z0pw45lwFjMctD5JP87HLw8DCAVmqha5VYbU3A/exec';
+  var FORMY = { K: { dop: 'Pani', mian: 'Pani', narz: 'Panią' }, M: { dop: 'Pana', mian: 'Pan', narz: 'Panem' },
+                '': { dop: 'Pani/Pana', mian: 'Pani/Pan', narz: 'Panią/Panem' } };
+  // Kody muszą zgadzać się z PRZEDLST w kod/strona_formularz/przedluzenie.js. Na dłużej niż rok się nie zgadzamy.
+  var OKRESY = {
+    rok3m: 'standardowo: na rok, z 3-miesięcznym okresem wypowiedzenia',
+    pol: 'na pół roku', rok: 'na rok', inny: 'inny okres, do roku — napiszę w uwagach'
+  };
+  var OKRESY_CALOSC = ['rok3m', 'pol', 'inny'], OKRESY_POKOJ = ['pol', 'rok', 'inny'];
+  var POWODY = [
+    ['wieksze', 'Szukam czegoś większego', [['pokoj', 'większy pokój'], ['kawalerka', 'kawalerka'], ['m2', 'mieszkanie 2-pokojowe'],
+      ['m3', 'mieszkanie 3-pokojowe'], ['m4', '4 pokoje lub więcej']]],
+    ['mniejsze', 'Szukam czegoś mniejszego', [['pokoj', 'pokój'], ['kawalerka', 'kawalerka'], ['m2', 'mieszkanie 2-pokojowe']]],
+    ['drogo', 'Jest za drogo'], ['wymagania', 'Mieszkanie nie spełnia moich wymagań'],
+    ['okolica', 'Nie odpowiada mi okolica lub dojazd'], ['wyjazd', 'Wyprowadzam się ze Szczecina'],
+    ['sytuacja', 'Zmienia się moja sytuacja (praca, studia, rodzina)'], ['inny', 'Inny powód']
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var tekst = function (id, t) { $(id).textContent = t; };
+  var klucz = '', tryb = '', dane = null, nrWczytania = 0;
+
+  function zAdresu() {
+    var m = /^#(tak|nie)\.([0-9a-f]{32})$/.exec(location.hash);
+    return m ? { tryb: m[1], klucz: m[2] } : null;
+  }
+  function wolaj(fn, pola) {
+    var p = new URLSearchParams({ fn: fn, k: klucz });
+    Object.keys(pola || {}).forEach(function (n) { p.set(n, pola[n]); });
+    return fetch(KANAL, { method: 'POST', body: p, referrerPolicy: 'no-referrer' }).then(function (r) { return r.json(); });
+  }
+  function ekran(plakietka, naglowek, opis) {
+    tekst('plakietka', plakietka); tekst('naglowek', naglowek); tekst('opis', opis);
+    $('opis').hidden = !opis;
+    $('formularz').hidden = true; $('ponow').hidden = true;
+  }
+  function niewazny() {
+    ekran('UMOWA NAJMU', 'Ten link już nie działa',
+      'Link jest nieaktualny albo został skopiowany niecały. Wystarczy odpisać na maila, w którym był przycisk.');
+  }
+
+  function pole(typ, grupa, kod, napis, pogrub) {
+    var l = document.createElement('label'), i = document.createElement('input'), s = document.createElement(pogrub ? 'b' : 'span');
+    l.className = 'o'; i.type = typ; i.name = grupa; i.value = kod; s.textContent = napis;
+    l.appendChild(i); l.appendChild(s);
+    return l;
+  }
+  function zaznaczone(grupa) {
+    return Array.prototype.map.call(document.querySelectorAll('input[name="' + grupa + '"]:checked'), function (i) { return i.value; });
+  }
+  function wyczyscPola(id) {
+    Array.prototype.slice.call($(id).children).forEach(function (e) { if (e.tagName !== 'LEGEND') $(id).removeChild(e); });
+  }
+  function zl(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ' ') + ' zł'; }
+  function dataPl(iso) { return iso.slice(8, 10) + '.' + iso.slice(5, 7) + '.' + iso.slice(0, 4); }
+
+  function zbuduj() {
+    var f = FORMY[dane.plec] || FORMY[''];
+    wyczyscPola('okresy'); wyczyscPola('powody');
+    (dane.calosc ? OKRESY_CALOSC : OKRESY_POKOJ).forEach(function (kod) {
+      $('okresy').appendChild(pole('radio', 'okres', kod, OKRESY[kod], kod === 'rok3m'));
+    });
+    tekst('pytanie-powod', 'Co wpłynęło na ' + f.dop + ' decyzję? Można zaznaczyć kilka odpowiedzi albo żadnej.');
+    POWODY.forEach(function (w) {
+      var l = pole('checkbox', 'powody', w[0], w[1]);
+      $('powody').appendChild(l);
+      if (!w[2]) return;
+      var d = document.createElement('div'), q = document.createElement('div');
+      d.className = 'w'; d.hidden = true; q.className = 'q'; q.textContent = 'Czego ' + f.mian + ' szuka?';
+      d.appendChild(q);
+      w[2].forEach(function (x) { d.appendChild(pole('checkbox', w[0], x[0], x[1])); });
+      l.firstChild.addEventListener('change', function () { d.hidden = !this.checked; });
+      $('powody').appendChild(d);
+    });
+
+    var inf = dane.inflacja, kwoty = !!(inf && inf.czynsz && inf.po);
+    $('inflacja').hidden = !inf;
+    $('tabelka').hidden = !kwoty;
+    if (inf) {
+      var gus = 'Roczna inflacja według GUS (' + inf.okres + ')', proc = String(inf.procent).replace('.', ',') + '%';
+      if (kwoty) {
+        tekst('inf-czynsz', zl(inf.czynsz)); tekst('inf-okres', gus); tekst('inf-procent', proc); tekst('inf-po', 'ok. ' + zl(inf.po));
+      }
+      tekst('inf-tekst', 'Przy przedłużaniu umów częstą praktyką jest podniesienie czynszu o inflację.' + (kwoty ? '' : ' ' + gus + ' to ' + proc + '.'));
+      tekst('inf-zastrz', 'To tylko ' + (kwoty ? 'orientacyjne wyliczenie' : 'informacja') + ', a nie nasza propozycja ceny.');
+      tekst('inf-ustalimy', 'Ostateczną wysokość czynszu dopiero ustalimy ' +
+        (dane.zarzadzanie ? '— z ' + f.narz + ' i z właścicielem mieszkania.' : 'wspólnie z ' + f.narz + '.'));
+    }
+  }
+
+  function pokazFormularz(odpowiedziano) {
+    var tak = tryb === 'tak', f = FORMY[dane.plec] || FORMY[''];
+    ekran(tak ? 'PRZEDŁUŻENIE UMOWY' : 'ZAKOŃCZENIE UMOWY',
+      tak ? 'Cieszymy się, że chce ' + f.mian + ' zostać!' : 'Prosimy o potwierdzenie',
+      'Obecna umowa trwa do ' + dataPl(dane.koniec) + '. Odpowiedź dotrze do nas dopiero po kliknięciu „Wyślij odpowiedź” na dole strony.');
+    $('czesc-tak').hidden = !tak; $('czesc-nie').hidden = tak;
+    $('juz').hidden = !odpowiedziano;
+    if (odpowiedziano) {
+      tekst('juz', 'Mamy już odpowiedź: „' + (odpowiedziano === 'tak' ? 'Tak, chcę przedłużyć' : 'Nie będę przedłużać') +
+        '”. Można ją zmienić — wystarczy wysłać formularz jeszcze raz.');
+    }
+    tekst('zmien', tak ? 'To pomyłka — nie będę przedłużać' : 'To pomyłka — chcę przedłużyć umowę');
+    $('blad').hidden = true;
+    $('pola').disabled = false; tekst('wyslij', 'Wyślij odpowiedź');
+    $('formularz').hidden = false;
+  }
+  function blad(t) { tekst('blad', t); $('blad').hidden = false; }
+
+  var odpowiedziano = '';
+  // Trwający zapis. Wczytanie czeka na jego koniec — inaczej spóźnione „tak” nadpisałoby nowsze „nie”.
+  var zapis = Promise.resolve();
+  function wczytaj() {
+    var a = zAdresu(), nr = ++nrWczytania;
+    if (!a) { niewazny(); return; }
+    if (a.klucz !== klucz) { $('formularz').reset(); odpowiedziano = ''; }   // uwagi z innej umowy nie mogą przejść pod ten klucz
+    klucz = a.klucz; tryb = a.tryb; dane = null;
+    ekran('UMOWA NAJMU', 'Chwileczkę…', 'Wczytujemy pytanie o umowę.');
+    zapis.then(function () { return nr === nrWczytania ? wolaj('przedluzeniePokaz') : null; }).then(function (r) {
+      if (nr !== nrWczytania) return;
+      if (r.ok) { dane = r.dane; odpowiedziano = r.odpowiedziano; zbuduj(); pokazFormularz(odpowiedziano); return; }
+      if (r.blad === 'LINK_NIEWAZNY') { niewazny(); return; }
+      throw new Error('SERWER');
+    }).catch(function () {
+      if (nr !== nrWczytania) return;
+      ekran('UMOWA NAJMU', 'Nie udało się wczytać strony', 'To chwilowy kłopot po naszej stronie albo z internetem.');
+      $('ponow').hidden = false;
+    });
+  }
+
+  $('ponow').addEventListener('click', wczytaj);
+  $('zmien').addEventListener('click', function () {
+    tryb = tryb === 'tak' ? 'nie' : 'tak';
+    history.replaceState(null, '', '#' + tryb + '.' + klucz);   // odświeżenie strony ma zostać przy wybranej odpowiedzi
+    pokazFormularz(odpowiedziano);
+    $('naglowek').focus();
+  });
+  $('formularz').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if ($('pola').disabled) return;
+    var tak = tryb === 'tak', wyslane = tryb, nr = nrWczytania, p = { odp: tryb, uwagi: $('uwagi-' + tryb).value.trim() };
+    if (tak) {
+      p.okres = zaznaczone('okres')[0] || '';
+      if (!p.okres) { blad('Zaznacz proszę, na jak długo.'); return; }
+      if (p.okres === 'inny' && !p.uwagi) { blad('Napisz proszę w uwagach, na jak długo.'); $('uwagi-tak').focus(); return; }
+    } else {
+      p.powody = zaznaczone('powody').join(',');
+      ['wieksze', 'mniejsze'].forEach(function (x) { p[x] = zaznaczone('powody').indexOf(x) < 0 ? '' : zaznaczone(x).join(','); });
+      if ($('kontakt').checked) p.kontakt = 'tak';
+    }
+    $('blad').hidden = true;
+    $('pola').disabled = true; tekst('wyslij', 'Wysyłamy…');   // to, co widać, ma być tym, co poszło
+    zapis = wolaj('przedluzenieOdpowiedz', p).then(function (r) {
+      if (nr !== nrWczytania) return;
+      if (r.ok) {
+        odpowiedziano = wyslane;
+        ekran(tak ? 'PRZEDŁUŻENIE UMOWY' : 'ZAKOŃCZENIE UMOWY', 'Dziękujemy, odpowiedź zapisana',
+          tak ? 'Odezwiemy się, żeby uzgodnić warunki. Umowa zostanie przedłużona dopiero po podpisaniu aneksu przez obie strony.'
+              : 'Odezwiemy się przed końcem umowy w sprawie oddania lokalu.');
+        $('naglowek').focus();
+        return;
+      }
+      if (r.blad === 'LINK_NIEWAZNY') { niewazny(); return; }
+      throw new Error(r.blad || 'SERWER');
+    }).catch(function () {
+      if (nr !== nrWczytania) return;
+      $('pola').disabled = false; tekst('wyslij', 'Wyślij odpowiedź');
+      blad('Nie udało się wysłać. Spróbuj proszę jeszcze raz albo odpisz na naszego maila.');
+      $('wyslij').focus();
+    });
+  });
+  // Drugi przycisk z maila otwarty w tej samej karcie zmienia tylko część po „#” — strona się wtedy nie przeładowuje.
+  addEventListener('hashchange', wczytaj);
+  wczytaj();
+})();
+</script>
+</body>
+</html>
