@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-HX9hEAqoi/e/Rlk7CzeLVIO1toRJpE75D/knnSymuHI='; connect-src https://script.google.com/macros/s/AKfycbwX-6LjJI3J8osGhlhZUBXsNv3QnpnuP9qBp3MlaESojhmb9XvdJmqYD9N53aS2DQP6/exec https://script.googleusercontent.com/macros/echo; base-uri 'none'; form-action 'none'">
+<title>Zwrot kaucji · KOPI Investments</title>
+<!--
+  Decyzja byłego lokatora o reszcie kaucji. Strona ukryta: noindex, poza menu. Wejście z maila: /zwrot/#zostaje.<klucz> albo #zwrot.<klucz>.
+  CELOWO bez licznika i bez czegokolwiek z obcych domen. Samo otwarcie niczego nie zapisuje.
+  NIE EDYTOWAĆ TUTAJ: plik składa się z szablonu, a zmiana skryptu bez nowego skrótu w CSP wyłącza stronę.
+-->
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef1f6;color:#15202b;font:14px/21px Arial,Helvetica,sans-serif;padding:28px 12px}
+.nad{text-align:center;font-size:11px;letter-spacing:.14em;color:#5b6876;padding-bottom:12px}
+.k{max-width:520px;margin:0 auto;background:#fff;border:1px solid #e3e8ef;border-radius:10px;padding:26px 28px;color:#5b6876}
+.pl{width:max-content;margin:0 auto;background:#e8f0fb;color:#1f4e8c;font-size:11px;font-weight:bold;letter-spacing:.08em;padding:5px 12px;border-radius:4px}
+h1{font-size:22px;line-height:28px;text-align:center;color:#15202b;margin:14px 0 8px}
+h1:focus{outline:none}
+.sr{text-align:center;margin:0 0 8px}
+label{display:block;font-weight:bold;color:#15202b;margin:18px 0 6px}
+input{width:100%;border:1px solid #c3ccd8;border-radius:8px;padding:12px;font:18px/24px Consolas,Menlo,monospace;color:#15202b}
+input:focus{outline:2px solid #1f4e8c;outline-offset:-1px}
+.pod{background:#e8f0fb;border-radius:8px;padding:14px 16px;margin-top:16px;text-align:center;color:#26507f}
+.nr{font:bold 18px/28px Consolas,Menlo,monospace;color:#15202b;overflow-wrap:anywhere}
+button{font:inherit;cursor:pointer}
+.b{display:block;width:100%;background:#1f4e8c;color:#fff;font-weight:bold;border:0;border-radius:6px;padding:13px;margin-top:18px}
+.b:disabled{opacity:.6;cursor:default}
+.z{display:block;margin:14px auto 0;background:none;border:0;padding:6px;color:#1f4e8c;text-decoration:underline}
+.b:focus-visible,.z:focus-visible{outline:3px solid #8fb3e0;outline-offset:2px}
+.m{background:#fff6e5;border-radius:8px;padding:10px 14px;color:#6b4700;margin:16px 0 0;font-size:13px;line-height:19px}
+.blad{color:#a32020;font-weight:bold;margin:12px 0 0}
+.stopka{text-align:center;font-size:13px;margin:20px 0 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="nad">KOPI INVESTMENTS</div>
+<main class="k">
+  <div class="pl" id="plakietka">ROZLICZENIE KAUCJI</div>
+  <h1 id="naglowek" tabindex="-1">Chwileczkę…</h1>
+  <p class="sr" id="opis" role="status">Wczytujemy dane.</p>
+  <button type="button" class="b" id="ponow" hidden>Spróbuj jeszcze raz</button>
+  <noscript><p class="sr">Ta strona potrzebuje włączonego JavaScriptu. Prosimy o kontakt telefoniczny.</p></noscript>
+
+  <form id="formularz" autocomplete="off" novalidate hidden>
+    <div id="krok-numer">
+      <label for="rachunek">Numer rachunku do zwrotu</label>
+      <input id="rachunek" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="60" aria-describedby="blad">
+    </div>
+    <div class="pod" id="krok-podglad" hidden>Zwrot na rachunek:<div class="nr" id="podglad"></div>Prosimy porównać z numerem w banku.</div>
+    <p class="blad" id="blad" role="alert" hidden></p>
+    <button type="submit" class="b" id="dalej"></button>
+    <button type="button" class="z" id="popraw" hidden>Popraw numer</button>
+    <button type="button" class="z" id="zmien"></button>
+    <div class="m" id="uwaga">Prosimy nie wysyłać numeru rachunku mailem. Przed przelewem możemy zadzwonić, żeby go potwierdzić.</div>
+  </form>
+  <p class="stopka">Pozdrawiamy<br><b>KOPI Investments Sp. z o.o.</b></p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var KANAL = 'https://script.google.com/macros/s/AKfycbwX-6LjJI3J8osGhlhZUBXsNv3QnpnuP9qBp3MlaESojhmb9XvdJmqYD9N53aS2DQP6/exec';
+  var $ = function (id) { return document.getElementById(id); };
+  var tekst = function (id, t) { $(id).textContent = t; };
+  var klucz = '', tryb = '', dane = null, numer = '', nrWczytania = 0, wToku = false;
+
+  function zAdresu() {
+    var m = /^#(zostaje|zwrot)\.([0-9a-f]{32})$/.exec(location.hash);
+    return m ? { tryb: m[1], klucz: m[2] } : null;
+  }
+  // Ta sama kontrola co zwRachunek_ w magazynie. Serwer i tak sprawdza jeszcze raz.
+  function poprawny(t) {
+    var s = String(t).replace(/[\s \-]/g, '').toUpperCase().replace(/^PL/, '');
+    if (!/^\d{26}$/.test(s) || /^(\d)\1{25}$/.test(s)) return '';
+    var c = s.slice(2) + '2521' + s.slice(0, 2), r = 0;
+    for (var i = 0; i < c.length; i++) r = (r * 10 + Number(c.charAt(i))) % 97;
+    return r === 1 ? s : '';
+  }
+  function grupy(s) { return s.slice(0, 2) + ' ' + s.slice(2).replace(/(\d{4})(?=\d)/g, '$1 '); }
+  function zl(g) { return (g / 100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+,)/g, ' ') + ' zł'; }
+  function wolaj(fn, pola) {
+    var p = new URLSearchParams({ fn: fn, k: klucz });
+    Object.keys(pola || {}).forEach(function (n) { p.set(n, pola[n]); });
+    return fetch(KANAL, { method: 'POST', body: p, referrerPolicy: 'no-referrer', credentials: 'omit', cache: 'no-store' })
+      .then(function (r) { return r.json(); });
+  }
+  function wyczysc() { numer = ''; $('rachunek').value = ''; tekst('podglad', ''); }
+  function ekran(naglowek, opis) {
+    tekst('naglowek', naglowek); tekst('opis', opis);
+    $('formularz').hidden = true; $('ponow').hidden = true;
+  }
+  function blad(t) { tekst('blad', t); $('blad').hidden = !t; }
+  function niewazny() {
+    wyczysc();
+    ekran('Ten link już nie działa', 'Link jest nieaktualny albo został skopiowany niecały. Prosimy o kontakt telefoniczny.');
+  }
+  function koniec(d) {
+    wyczysc();
+    if (d.odp === 'zwrot') ekran('Dziękujemy, rachunek zapisany', 'Zwrócimy ' + zl(dane.grosze) + ' na rachunek z końcówką ' + d.koncowka +
+      '. Jeśli to nie ten rachunek, prosimy o telefon.');
+    else ekran('Dziękujemy, odpowiedź zapisana', 'Kwota ' + zl(dane.grosze) + ' zostaje u nas do rozliczenia ogrzewania za ' + dane.rok +
+      ' r. Rozliczenie końcowe prześlemy ' + dane.kiedy + '.');
+  }
+
+  function formularz() {
+    var zwrot = tryb === 'zwrot', podglad = zwrot && !!numer;
+    var forma = dane.plec === 'K' ? 'Pani' : dane.plec === 'M' ? 'Pana' : 'Pani/Pana';
+    ekran(zwrot ? 'Zwrot ' + zl(dane.grosze) : 'Kwota zostaje u nas?',
+      (dane.proba ? 'PRÓBA. ' : '') + (zwrot ? 'Na jaki rachunek mamy zwrócić pozostałą część ' + forma + ' kaucji?'
+        : zl(dane.grosze) + ' z ' + forma + ' kaucji zostanie u nas do rozliczenia ogrzewania za ' + dane.rok + ' r. Spodziewamy się go ' + dane.kiedy + '.'));
+    $('krok-numer').hidden = !zwrot || podglad;
+    $('krok-podglad').hidden = !podglad;
+    $('popraw').hidden = !podglad;
+    $('uwaga').hidden = !zwrot;
+    tekst('podglad', podglad ? grupy(numer) : '');
+    tekst('dalej', !zwrot ? 'Potwierdzam, niech zostanie' : podglad ? 'Potwierdzam rachunek' : 'Dalej');
+    tekst('zmien', zwrot ? 'Jednak niech kwota zostanie u Państwa' : 'Jednak proszę o zwrot teraz');
+    ['dalej', 'zmien', 'popraw'].forEach(function (x) { $(x).disabled = false; });
+    blad('');
+    $('formularz').hidden = false;
+  }
+
+  function wczytaj() {
+    if (wToku) return;                                   // trwa zapis; jego wynik i tak zmieni ekran
+    var a = zAdresu(), nr = ++nrWczytania;
+    wyczysc(); dane = null;
+    if (!a) { niewazny(); return; }
+    klucz = a.klucz; tryb = a.tryb;
+    ekran('Chwileczkę…', 'Wczytujemy dane.');
+    wolaj('pokaz').then(function (r) {
+      if (nr !== nrWczytania) return;
+      if (r.ok) { dane = r.dane; if (r.decyzja) koniec(r.decyzja); else formularz(); return; }
+      if (r.blad === 'LINK_NIEWAZNY') { niewazny(); return; }
+      throw new Error('SERWER');
+    }).catch(function () {
+      if (nr !== nrWczytania) return;
+      ekran('Nie udało się wczytać strony', 'To chwilowy kłopot po naszej stronie albo z internetem.');
+      $('ponow').hidden = false;
+    });
+  }
+
+  $('ponow').addEventListener('click', wczytaj);
+  $('popraw').addEventListener('click', function () { var n = numer; numer = ''; formularz(); $('rachunek').value = grupy(n); $('rachunek').focus(); });
+  $('zmien').addEventListener('click', function () {
+    wyczysc(); tryb = tryb === 'zwrot' ? 'zostaje' : 'zwrot';
+    history.replaceState(null, '', '#' + tryb + '.' + klucz);
+    formularz(); $('naglowek').focus();
+  });
+  $('formularz').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (wToku || !dane) return;
+    if (tryb === 'zwrot' && !numer) {
+      var s = poprawny($('rachunek').value);
+      if (!s) { blad('Ten numer się nie zgadza. Potrzebujemy polskiego rachunku, 26 cyfr. Prosimy sprawdzić, czy nie ma literówki.'); $('rachunek').focus(); return; }
+      numer = s; $('rachunek').value = '';
+      formularz(); $('dalej').focus();
+      return;
+    }
+    var odp = tryb, pola = { odp: odp };
+    if (odp === 'zwrot') pola.rachunek = numer;
+    var nr = ++nrWczytania;
+    wToku = true; blad('');
+    ['dalej', 'zmien', 'popraw'].forEach(function (x) { $(x).disabled = true; });
+    tekst('dalej', 'Zapisujemy…');
+    wolaj('odpowiedz', pola).then(function (r) {
+      if (nr !== nrWczytania) return;
+      wToku = false;
+      if (r.ok) { koniec({ odp: odp, koncowka: r.koncowka }); $('naglowek').focus(); return; }
+      if (r.blad === 'LINK_NIEWAZNY') { niewazny(); return; }
+      if (r.blad === 'JUZ_ZAPISANE') { wczytaj(); return; }
+      throw new Error('SERWER');
+    }).catch(function () {
+      if (nr !== nrWczytania) return;
+      wToku = false;
+      formularz();
+      blad('Nie udało się zapisać. Prosimy spróbować jeszcze raz za chwilę.');
+    });
+  });
+  addEventListener('hashchange', wczytaj);
+  // Cofnięcie przeglądarki potrafi przywrócić stronę z wpisanym numerem.
+  addEventListener('pagehide', function () { wyczysc(); nrWczytania++; wToku = false; });
+  addEventListener('pageshow', function (e) { if (e.persisted) wczytaj(); });
+  wczytaj();
+})();
+</script>
+</body>
+</html>
