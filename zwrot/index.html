@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-HX9hEAqoi/e/Rlk7CzeLVIO1toRJpE75D/knnSymuHI='; connect-src https://script.google.com/macros/s/AKfycbwX-6LjJI3J8osGhlhZUBXsNv3QnpnuP9qBp3MlaESojhmb9XvdJmqYD9N53aS2DQP6/exec https://script.googleusercontent.com/macros/echo; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-wIGHfivF1jVmFK5F3rvAy4IDrCYxPFNzf8ZZaYMVrHQ='; connect-src https://script.google.com/macros/s/AKfycbwX-6LjJI3J8osGhlhZUBXsNv3QnpnuP9qBp3MlaESojhmb9XvdJmqYD9N53aS2DQP6/exec https://script.googleusercontent.com/macros/echo; base-uri 'none'; form-action 'none'">
 <title>Zwrot kaucji · KOPI Investments</title>
 <!--
   Decyzja byłego lokatora o reszcie kaucji. Strona ukryta: noindex, poza menu. Wejście z maila: /zwrot/#zostaje.<klucz> albo #zwrot.<klucz>.
@@ -104,7 +104,7 @@ button{font:inherit;cursor:pointer}
     if (d.odp === 'zwrot') ekran('Dziękujemy, rachunek zapisany', 'Zwrócimy ' + zl(dane.grosze) + ' na rachunek z końcówką ' + d.koncowka +
       '. Jeśli to nie ten rachunek, prosimy o telefon.');
     else ekran('Dziękujemy, odpowiedź zapisana', 'Kwota ' + zl(dane.grosze) + ' zostaje u nas do rozliczenia ogrzewania za ' + dane.rok +
-      ' r. Rozliczenie końcowe prześlemy ' + dane.kiedy + '.');
+      ' r. Rozliczenie końcowe prześlemy ' + dane.kiedy.replace(/\.$/, '') + '.');
   }
 
   function formularz() {
@@ -112,7 +112,7 @@ button{font:inherit;cursor:pointer}
     var forma = dane.plec === 'K' ? 'Pani' : dane.plec === 'M' ? 'Pana' : 'Pani/Pana';
     ekran(zwrot ? 'Zwrot ' + zl(dane.grosze) : 'Kwota zostaje u nas?',
       (dane.proba ? 'PRÓBA. ' : '') + (zwrot ? 'Na jaki rachunek mamy zwrócić pozostałą część ' + forma + ' kaucji?'
-        : zl(dane.grosze) + ' z ' + forma + ' kaucji zostanie u nas do rozliczenia ogrzewania za ' + dane.rok + ' r. Spodziewamy się go ' + dane.kiedy + '.'));
+        : zl(dane.grosze) + ' z ' + forma + ' kaucji zostanie u nas do rozliczenia ogrzewania za ' + dane.rok + ' r. Spodziewamy się go ' + dane.kiedy.replace(/\.$/, '') + '.'));
     $('krok-numer').hidden = !zwrot || podglad;
     $('krok-podglad').hidden = !podglad;
     $('popraw').hidden = !podglad;
