@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-wIGHfivF1jVmFK5F3rvAy4IDrCYxPFNzf8ZZaYMVrHQ='; connect-src https://script.google.com/macros/s/AKfycbwX-6LjJI3J8osGhlhZUBXsNv3QnpnuP9qBp3MlaESojhmb9XvdJmqYD9N53aS2DQP6/exec https://script.googleusercontent.com/macros/echo; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-Iehjqb8z8KxE8czrdfNFy/43ALwLphzu+aSDyHzjVvw='; connect-src https://script.google.com/macros/s/AKfycbwX-6LjJI3J8osGhlhZUBXsNv3QnpnuP9qBp3MlaESojhmb9XvdJmqYD9N53aS2DQP6/exec https://script.googleusercontent.com/macros/echo; base-uri 'none'; form-action 'none'">
 <title>Zwrot kaucji · KOPI Investments</title>
 <!--
   Decyzja byłego lokatora o reszcie kaucji. Strona ukryta: noindex, poza menu. Wejście z maila: /zwrot/#zostaje.<klucz> albo #zwrot.<klucz>.
@@ -80,6 +80,14 @@ button{font:inherit;cursor:pointer}
     var c = s.slice(2) + '2521' + s.slice(0, 2), r = 0;
     for (var i = 0; i < c.length; i++) r = (r * 10 + Number(c.charAt(i))) % 97;
     return r === 1 ? s : '';
+  }
+  /** Co jest nie tak z numerem, który nie przeszedł `poprawny`. */
+  function powod(t) {
+    var s = String(t).trim().replace(/^PL/i, ''), ile = s.replace(/\D/g, '').length;
+    if (!ile && !/[a-z]/i.test(s)) return 'Prosimy wpisać numer rachunku, 26 cyfr.';
+    if (/[^\d\s\-]/.test(s)) return 'Potrzebujemy polskiego rachunku: 26 cyfr, bez innych znaków.';
+    if (ile !== 26) return 'Polski numer rachunku ma 26 cyfr, a tu jest ich ' + ile + '. Prosimy sprawdzić numer.';
+    return 'Suma kontrolna tego numeru się nie zgadza, więc któraś cyfra jest błędna. Prosimy porównać go z numerem w banku.';
   }
   function grupy(s) { return s.slice(0, 2) + ' ' + s.slice(2).replace(/(\d{4})(?=\d)/g, '$1 '); }
   function zl(g) { return (g / 100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+,)/g, ' ') + ' zł'; }
@@ -156,7 +164,7 @@ button{font:inherit;cursor:pointer}
     if (wToku || !dane) return;
     if (tryb === 'zwrot' && !numer) {
       var s = poprawny($('rachunek').value);
-      if (!s) { blad('Ten numer się nie zgadza. Potrzebujemy polskiego rachunku, 26 cyfr. Prosimy sprawdzić, czy nie ma literówki.'); $('rachunek').focus(); return; }
+      if (!s) { blad(powod($('rachunek').value)); $('rachunek').focus(); return; }
       numer = s; $('rachunek').value = '';
       formularz(); $('dalej').focus();
       return;
