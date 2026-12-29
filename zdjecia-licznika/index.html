@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src blob:; script-src 'sha256-3uuJWsio3QSBmZ4ItNpdjRyxSpKLfp7v9hl5KBPoK1E='; connect-src https://script.google.com/macros/s/AKfycbzZEMs5Q2KywcE3vDsLXPAAE7ZOPPeq_3tZm-HGg1NeNCQBM3Pe3xNpoq30-bzZ9mnK/exec https://script.googleusercontent.com/macros/echo; base-uri 'none'; form-action 'none'">
+<title>Zdjęcia licznika · KOPI Investments</title>
+<!--
+  Zdjęcia licznika od lokatora. Strona ukryta: noindex, poza menu. Wejście: /zdjecia-licznika/#<klucz>.
+  NIE EDYTOWAĆ TUTAJ: plik składa kod/liczniki_zdjecia_strona/zbuduj.py, a zmiana skryptu bez nowego skrótu w CSP wyłącza stronę.
+-->
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef1f6;color:#15202b;font:16px/24px Arial,Helvetica,sans-serif;padding:24px 12px}
+.nad{text-align:center;font-size:11px;letter-spacing:.14em;color:#5b6876;padding-bottom:12px}
+.k{max-width:520px;margin:0 auto;background:#fff;border:1px solid #e3e8ef;border-radius:10px;padding:24px 20px;color:#44505d}
+.pl{width:max-content;max-width:100%;margin:0 auto;background:#e8f0fb;color:#1f4e8c;font-size:13px;line-height:18px;font-weight:bold;padding:5px 12px;border-radius:4px}
+.pl:empty{display:none}
+h1{font-size:22px;line-height:28px;text-align:center;color:#15202b;margin:14px 0 8px}
+h1:focus{outline:none}
+.sr{text-align:center;margin:0 0 8px}
+ol{margin:16px 0 0;padding-left:22px}
+li{margin:8px 0}
+b{color:#15202b}
+button,.w{font:inherit;cursor:pointer}
+.b{display:block;width:100%;min-height:50px;background:#1f4e8c;color:#fff;font-weight:bold;border:0;border-radius:8px;padding:13px;margin-top:14px}
+.b:disabled{opacity:.6;cursor:default}
+.w{display:block;position:relative;text-align:center;border:2px dashed #8fb3e0;border-radius:8px;color:#1f4e8c;font-weight:bold;padding:16px;margin-top:18px}
+.w input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.b:focus-visible,.w:focus-within,.usun:focus-visible{outline:3px solid #8fb3e0;outline-offset:2px}
+#lista{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+#lista:empty{display:none}
+.z1{font-size:13px;line-height:18px;text-align:center;min-width:0}
+.z1 img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#e3e8ef}
+.usun{background:none;border:0;color:#1f4e8c;text-decoration:underline;min-height:44px;padding:4px 10px}
+.blad{color:#a32020;font-weight:bold;margin:14px 0 0}
+.stopka{text-align:center;font-size:13px;line-height:20px;margin:22px 0 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="nad">KOPI INVESTMENTS</div>
+<main class="k">
+  <div class="pl" id="plakietka"></div>
+  <h1 id="naglowek" tabindex="-1">Chwileczkę…</h1>
+  <p class="sr" id="opis" role="status">Wczytujemy stronę.</p>
+  <button type="button" class="b" id="ponow" hidden>Spróbuj jeszcze raz</button>
+  <button type="button" class="b" id="jeszcze" hidden>Wyślij kolejne zdjęcia</button>
+  <noscript><p class="sr">Ta strona potrzebuje włączonego JavaScriptu.</p></noscript>
+  <div id="praca" hidden>
+    <ol>
+      <li>Naciśnij przycisk na podzielniku. Liczby na ekranie zmieniają się same co kilka sekund.</li>
+      <li>Zrób zdjęcie <b>każdej liczby</b>, która się pokaże. Nie trzeba niczego wybierać ani przepisywać.</li>
+      <li>Na zdjęciu ma być widać <b>cały podzielnik z naszą naklejką</b>, bez reszty pokoju.</li>
+    </ol>
+    <label class="w" id="wybierz"><span id="wybierz-napis">Zrób albo wybierz zdjęcia</span>
+      <input type="file" id="pliki" accept="image/*" multiple></label>
+    <div id="lista" aria-live="polite"></div>
+    <p class="blad" id="blad" role="alert" hidden></p>
+    <button type="button" class="b" id="wyslij" hidden></button>
+  </div>
+  <p class="stopka">Pozdrawiamy<br><b>KOPI Investments Sp. z o.o.</b></p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var KANAL = 'https://script.google.com/macros/s/AKfycbzZEMs5Q2KywcE3vDsLXPAAE7ZOPPeq_3tZm-HGg1NeNCQBM3Pe3xNpoq30-bzZ9mnK/exec';
+  var BOK = 1600, JAKOSC = 0.85, MAX_PLIKOW = 12;
+  var $ = function (id) { return document.getElementById(id); };
+  var tekst = function (id, t) { $(id).textContent = t; };
+  var klucz = '', zdjecia = [], wToku = false, nrWczytania = 0, licznikId = 0;
+
+  function zAdresu() {
+    var m = /^#([0-9a-f]{32})$/.exec(location.hash);
+    return m ? m[1] : '';
+  }
+  function noweId() {
+    var b = new Uint8Array(12), s = '';
+    crypto.getRandomValues(b);
+    for (var i = 0; i < b.length; i++) s += ('0' + b[i].toString(16)).slice(-2);
+    return s;
+  }
+  function odmiana(n) {
+    var d = n % 10, s = n % 100;
+    return n + (n === 1 ? ' zdjęcie' : d >= 2 && d <= 4 && (s < 12 || s > 14) ? ' zdjęcia' : ' zdjęć');
+  }
+
+  /** Data wykonania z EXIF pliku JPEG: „RRRR-MM-DD GG:MM:SS” albo ''. Czyta oryginał, bo zmniejszenie kasuje EXIF. */
+  function dataExif(bufor) {
+    try {
+      var v = new DataView(bufor), p = 2;
+      if (v.getUint16(0) !== 0xFFD8) return '';
+      while (p + 4 < v.byteLength) {
+        var znak = v.getUint16(p), dl = v.getUint16(p + 2);
+        if (znak === 0xFFE1 && v.getUint32(p + 4) === 0x45786966) return zTiff(v, p + 10);
+        if ((znak & 0xFF00) !== 0xFF00 || znak === 0xFFDA) return '';
+        p += 2 + dl;
+      }
+    } catch (e) { /* uszkodzony EXIF = brak daty */ }
+    return '';
+  }
+  function zTiff(v, t) {
+    var le = v.getUint16(t) === 0x4949;
+    var u16 = function (o) { return v.getUint16(t + o, le); }, u32 = function (o) { return v.getUint32(t + o, le); };
+    function pole(ifd, tag) {
+      for (var i = 0, n = u16(ifd); i < n; i++) if (u16(ifd + 2 + i * 12) === tag) return u32(ifd + 2 + i * 12 + 8);
+      return 0;
+    }
+    function data(o) {
+      var s = '';
+      if (!o) return '';
+      for (var i = 0; i < 19; i++) s += String.fromCharCode(v.getUint8(t + o + i));
+      var m = /^(20\d\d):(\d\d):(\d\d) (\d\d:\d\d:\d\d)$/.exec(s);
+      return m ? m[1] + '-' + m[2] + '-' + m[3] + ' ' + m[4] : '';
+    }
+    var ifd0 = u32(4), exif = pole(ifd0, 0x8769);
+    // 0x9003 = moment zrobienia. 0x0132 to data ostatniej edycji, więc jej NIE używamy.
+    return exif ? data(pole(exif, 0x9003)) : '';
+  }
+
+  function wolaj(cialo) {
+    // text/plain: przeglądarka nie wysyła wtedy zapytania wstępnego, którego Apps Script nie obsługuje
+    return fetch(KANAL, { method: 'POST', body: JSON.stringify(cialo), headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      referrerPolicy: 'no-referrer', credentials: 'omit', cache: 'no-store' }).then(function (r) { return r.json(); });
+  }
+  function ekran(naglowek, opis) {
+    tekst('naglowek', naglowek); tekst('opis', opis);
+    $('praca').hidden = true; $('ponow').hidden = true; $('jeszcze').hidden = true;
+  }
+  function blad(t) { tekst('blad', t); $('blad').hidden = !t; }
+  function niewazny() { ekran('Ten link już nie działa', 'Link jest nieaktualny albo został skopiowany niecały. Prosimy o kontakt.'); }
+
+  function obraz(url) {
+    return new Promise(function (ok, zle) {
+      var i = new Image();
+      i.onload = function () { ok(i); };
+      i.onerror = function () { zle(new Error('OBRAZ')); };
+      i.src = url;
+    });
+  }
+  /** Zmniejszony JPEG w base64. Rysowanie na płótnie usuwa też współrzędne GPS z pliku. */
+  function zmniejsz(z) {
+    return obraz(z.url).then(function (i) {
+      var s = Math.min(1, BOK / Math.max(i.naturalWidth, i.naturalHeight));
+      var c = document.createElement('canvas');
+      c.width = Math.round(i.naturalWidth * s); c.height = Math.round(i.naturalHeight * s);
+      c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
+      var d = c.toDataURL('image/jpeg', JAKOSC);
+      c.width = c.height = 0;                              // telefon oddaje pamięć od razu
+      if (d.indexOf('data:image/jpeg;base64,') !== 0) throw new Error('OBRAZ');
+      return d.slice(23);
+    });
+  }
+
+  function rysuj() {
+    var l = $('lista');
+    l.textContent = '';
+    zdjecia.forEach(function (z) {
+      var k = document.createElement('div'), i = document.createElement('img'), s = document.createElement('span');
+      k.className = 'z1';
+      i.src = z.url; i.alt = 'Wybrane zdjęcie';
+      s.textContent = z.stan === 'poszlo' ? 'Wysłane' : z.stan === 'wysyla' ? 'Wysyłamy…' : z.stan === 'zly' ? 'Nie da się otworzyć' : '';
+      k.appendChild(i); k.appendChild(s);
+      if (!wToku && z.stan !== 'poszlo') {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'usun'; b.textContent = 'Usuń';
+        b.addEventListener('click', function () { usun(z); });
+        k.appendChild(b);
+      }
+      l.appendChild(k);
+    });
+    var czeka = doWyslania().length;
+    $('wyslij').hidden = !czeka && !wToku;
+    $('wyslij').disabled = wToku;
+    tekst('wyslij', wToku ? 'Wysyłamy, prosimy nie zamykać strony…' : 'Wyślij ' + odmiana(czeka));
+    $('wybierz').hidden = wToku;
+    tekst('wybierz-napis', zdjecia.length ? 'Dodaj kolejne zdjęcia' : 'Zrób albo wybierz zdjęcia');
+  }
+  function doWyslania() { return zdjecia.filter(function (z) { return z.stan === 'czeka'; }); }
+  function usun(z) {
+    if (wToku) return;
+    URL.revokeObjectURL(z.url);
+    zdjecia = zdjecia.filter(function (x) { return x !== z; });
+    blad(''); rysuj();
+  }
+  function dodaj(pliki) {
+    var nadmiar = false;
+    blad('');
+    Array.prototype.forEach.call(pliki, function (f) {
+      if (zdjecia.length >= MAX_PLIKOW) { nadmiar = true; return; }
+      zdjecia.push({ nr: ++licznikId, id: noweId(), plik: f, url: URL.createObjectURL(f), stan: 'czeka' });
+    });
+    if (nadmiar) blad('Jednocześnie można wysłać ' + MAX_PLIKOW + ' zdjęć. Pozostałe prosimy dodać po wysłaniu tych.');
+    rysuj();
+  }
+
+  function wyslijJedno(z) {
+    z.stan = 'wysyla'; rysuj();
+    return z.plik.arrayBuffer().then(function (b) {
+      z.data = dataExif(b);
+      return zmniejsz(z);
+    }).then(function (dane) {
+      return wolaj({ fn: 'zdjecie', k: klucz, id: z.id, data: z.data, dane: dane });
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.blad || 'SERWER');
+      z.stan = 'poszlo'; z.plik = null; rysuj();
+    }, function (e) {
+      z.stan = e && e.message === 'OBRAZ' ? 'zly' : 'czeka';
+      if (z.stan === 'zly') { rysuj(); return; }            // jedno zepsute zdjęcie nie zatrzymuje reszty
+      throw e;
+    });
+  }
+  function wyslij() {
+    if (wToku || !doWyslania().length) return;
+    var kolejka = doWyslania();
+    wToku = true; blad(''); rysuj();
+    kolejka.reduce(function (p, z) { return p.then(function () { return wyslijJedno(z); }); }, Promise.resolve()).then(function () {
+      wToku = false;
+      var poszlo = zdjecia.filter(function (z) { return z.stan === 'poszlo'; }).length;
+      if (zdjecia.length > poszlo) {
+        blad('Jednego lub kilku plików nie da się otworzyć jako zdjęcia. Pozostałe zostały wysłane.');
+        rysuj(); return;
+      }
+      zdjecia.forEach(function (z) { URL.revokeObjectURL(z.url); });
+      zdjecia = [];
+      ekran('Dziękujemy, mamy ' + odmiana(poszlo), 'To wszystko. Stronę można zamknąć.');
+      $('jeszcze').hidden = false; $('naglowek').focus();
+    }).catch(function (e) {
+      wToku = false; rysuj();
+      if (e && e.message === 'LINK_NIEWAZNY') { niewazny(); return; }
+      blad(e && e.message === 'LIMIT' ? 'Przyszło już bardzo dużo zdjęć. Prosimy o kontakt.'
+        : 'Nie wszystko się wysłało. Prosimy sprawdzić internet i nacisnąć „Wyślij” jeszcze raz. Wysłane zdjęcia się nie powtórzą.');
+    });
+  }
+
+  function formularz() {
+    ekran('Zdjęcia podzielnika ciepła', 'To białe urządzenie na grzejniku w pokoju.');
+    blad(''); rysuj();
+    $('praca').hidden = false;
+  }
+  function wczytaj() {
+    if (wToku) return;
+    var nr = ++nrWczytania;
+    klucz = zAdresu();
+    if (!klucz) { niewazny(); return; }
+    ekran('Chwileczkę…', 'Wczytujemy stronę.');
+    wolaj({ fn: 'pokaz', k: klucz }).then(function (r) {
+      if (nr !== nrWczytania) return;
+      if (r.ok) { tekst('plakietka', r.etykieta); formularz(); return; }
+      if (r.blad === 'LINK_NIEWAZNY') { niewazny(); return; }
+      throw new Error('SERWER');
+    }).catch(function () {
+      if (nr !== nrWczytania) return;
+      ekran('Nie udało się wczytać strony', 'To chwilowy kłopot po naszej stronie albo z internetem.');
+      $('ponow').hidden = false;
+    });
+  }
+
+  $('ponow').addEventListener('click', wczytaj);
+  $('jeszcze').addEventListener('click', formularz);
+  $('wyslij').addEventListener('click', wyslij);
+  $('pliki').addEventListener('change', function () { dodaj(this.files); this.value = ''; });
+  addEventListener('hashchange', wczytaj);
+  addEventListener('beforeunload', function (e) { if (wToku) { e.preventDefault(); e.returnValue = ''; } });
+  wczytaj();
+})();
+</script>
+</body>
+</html>
