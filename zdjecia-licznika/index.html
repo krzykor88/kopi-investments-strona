@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src blob:; script-src 'sha256-3uuJWsio3QSBmZ4ItNpdjRyxSpKLfp7v9hl5KBPoK1E='; connect-src https://script.google.com/macros/s/AKfycbzZEMs5Q2KywcE3vDsLXPAAE7ZOPPeq_3tZm-HGg1NeNCQBM3Pe3xNpoq30-bzZ9mnK/exec https://script.googleusercontent.com/macros/echo; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' blob:; script-src 'sha256-3uuJWsio3QSBmZ4ItNpdjRyxSpKLfp7v9hl5KBPoK1E='; connect-src https://script.google.com/macros/s/AKfycbzZEMs5Q2KywcE3vDsLXPAAE7ZOPPeq_3tZm-HGg1NeNCQBM3Pe3xNpoq30-bzZ9mnK/exec https://script.googleusercontent.com/macros/echo; base-uri 'none'; form-action 'none'">
 <title>Zdjęcia licznika · KOPI Investments</title>
 <!--
   Zdjęcia licznika od lokatora. Strona ukryta: noindex, poza menu. Wejście: /zdjecia-licznika/#<klucz>.
@@ -16,14 +16,29 @@
 *{box-sizing:border-box}
 body{margin:0;background:#eef1f6;color:#15202b;font:16px/24px Arial,Helvetica,sans-serif;padding:24px 12px}
 .nad{text-align:center;font-size:11px;letter-spacing:.14em;color:#5b6876;padding-bottom:12px}
-.k{max-width:520px;margin:0 auto;background:#fff;border:1px solid #e3e8ef;border-radius:10px;padding:24px 20px;color:#44505d}
+.k{max-width:760px;margin:0 auto;background:#fff;border:1px solid #e3e8ef;border-radius:10px;padding:24px 20px;color:#44505d}
 .pl{width:max-content;max-width:100%;margin:0 auto;background:#e8f0fb;color:#1f4e8c;font-size:13px;line-height:18px;font-weight:bold;padding:5px 12px;border-radius:4px}
 .pl:empty{display:none}
 h1{font-size:22px;line-height:28px;text-align:center;color:#15202b;margin:14px 0 8px}
 h1:focus{outline:none}
 .sr{text-align:center;margin:0 0 8px}
-ol{margin:16px 0 0;padding-left:22px}
-li{margin:8px 0}
+.kroki{list-style:none;counter-reset:krok;margin:18px 0 0;padding:0}
+.kroki li{counter-increment:krok;border-top:1px solid #e3e8ef;padding:16px 0}
+.kroki p{position:relative;margin:0;padding-left:40px;min-height:28px}
+.kroki p::before{content:counter(krok);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:6px;background:#1f4e8c;color:#fff;font-weight:bold;line-height:28px;text-align:center}
+.f{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+figure{margin:0;min-width:0;text-align:center;font-size:13px;line-height:18px}
+figure img{display:block;width:100%;height:auto;border-radius:8px;background:#e3e8ef;margin-bottom:4px}
+figure.sam{grid-column:1/3}
+.tak,.nie{font-weight:bold}
+.tak{color:#1c6b3a}
+.nie{color:#a32020}
+.tak img{outline:3px solid #2e8b57;outline-offset:-3px}
+.nie img{outline:3px solid #c23a3a;outline-offset:-3px}
+@media(min-width:700px){
+.kroki li{display:grid;grid-template-columns:1fr 390px;gap:20px;align-items:center}
+.f{margin-top:0}
+}
 b{color:#15202b}
 button,.w{font:inherit;cursor:pointer}
 .b{display:block;width:100%;min-height:50px;background:#1f4e8c;color:#fff;font-weight:bold;border:0;border-radius:8px;padding:13px;margin-top:14px}
@@ -51,10 +66,29 @@ button,.w{font:inherit;cursor:pointer}
   <button type="button" class="b" id="jeszcze" hidden>Wyślij kolejne zdjęcia</button>
   <noscript><p class="sr">Ta strona potrzebuje włączonego JavaScriptu.</p></noscript>
   <div id="praca" hidden>
-    <ol>
-      <li>Naciśnij przycisk na podzielniku. Liczby na ekranie zmieniają się same co kilka sekund.</li>
-      <li>Zrób zdjęcie <b>każdej liczby</b>, która się pokaże. Nie trzeba niczego wybierać ani przepisywać.</li>
-      <li>Na zdjęciu ma być widać <b>cały podzielnik z naszą naklejką</b>, bez reszty pokoju.</li>
+    <ol class="kroki">
+      <li>
+        <p><b>Naciśnij raz przycisk.</b> Jest pod spodem, tuż za dolną krawędzią podzielnika. Z góry go nie widać.</p>
+        <div class="f">
+          <figure class="sam"><img src="przycisk.jpg" width="480" height="480" alt="Kciuk naciska przycisk pod dolną krawędzią podzielnika"><figcaption>przycisk jest tutaj</figcaption></figure>
+        </div>
+      </li>
+      <li>
+        <p><b>Zrób zdjęcie każdej liczby.</b> Ekran zmienia się sam co kilka sekund. Nie trzeba niczego wybierać ani przepisywać.</p>
+        <div class="f">
+          <figure><img src="ekran-data.jpg" width="480" height="480" alt="Ekran podzielnika z datą 18.8."><figcaption>data</figcaption></figure>
+          <figure><img src="ekran-zuzycie.jpg" width="480" height="480" alt="Ekran podzielnika z liczbą 1731"><figcaption>zużycie</figcaption></figure>
+          <figure><img src="ekran-rok.jpg" width="480" height="480" alt="Ekran podzielnika z liczbą 736 i literami SM"><figcaption>zeszły rok</figcaption></figure>
+        </div>
+      </li>
+      <li>
+        <p><b>Pokaż cały podzielnik z naklejką.</b> Bez odblasku na ekranie i bez reszty pokoju.</p>
+        <div class="f">
+          <figure class="tak"><img src="dobrze.jpg" width="480" height="480" alt="Cały podzielnik z naklejką, liczba dobrze widoczna"><figcaption>✓ dobrze</figcaption></figure>
+          <figure class="nie"><img src="zle-odblask.jpg" width="480" height="480" alt="Światło lampy odbija się od ekranu"><figcaption>✕ odblask</figcaption></figure>
+          <figure class="nie"><img src="zle-naklejka.jpg" width="480" height="480" alt="Na zdjęciu nie widać naklejki"><figcaption>✕ brak naklejki</figcaption></figure>
+        </div>
+      </li>
     </ol>
     <label class="w" id="wybierz"><span id="wybierz-napis">Zrób albo wybierz zdjęcia</span>
       <input type="file" id="pliki" accept="image/*" multiple></label>
