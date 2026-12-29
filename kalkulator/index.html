@@ -15,7 +15,8 @@
   Bez parametrów — przykład z wartościami domyślnymi niżej.
   Od 03.12.2026 kalkulator ogólny: wszystkie dane są polami do wpisania (panel „Dane do obliczenia”), adres po „#”
   tylko je wypełnia. Czynsz i media osobno (&czynsz=1200&media=300); stary adres ze „stawka=” daje czynsz = stawka, media 0.
-  Pusty wariant 2/3 = wiersz porównania ukryty. Test pól: .wyniki/test_kalkulator_pola_strona.js <plik>.
+  Pusty wariant 2/3 = wiersz porównania ukryty, także w adresie (&w3=). Kaucja większa niż należność = „do zwrotu z kaucji”.
+  w0 = koszt bez zmian, do końca umowy (pusty/brak = wiersz ukryty). Przy stałej kwocie A (stalaA) koniec umowy może wypaść przed „od” (od 29.12.2026). Test pól: .wyniki/test_kalkulator_pola_strona.js <plik>.
 -->
 <style>
 :root{--bg:#faf8f5;--surface:#fff;--ink:#1c2430;--muted:#5f6b7a;--brand:#1f3a5f;--accent:#c08a4b;--line:#e8e3dc;--ok:#2f6f4f}
@@ -88,13 +89,14 @@ table.kk-rozb{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px
       <div class="kk-pole"><label for="kk-w-od">Najem liczony od (pierwszy dzień do rozliczenia)</label><input id="kk-w-od" type="date"></div>
       <div class="kk-grupa">Oferta A</div>
       <div class="kk-pole"><label for="kk-w-ostatni">Umowa kończy się (ostatni dzień)</label><input id="kk-w-ostatni" type="date"></div>
-      <div class="kk-pole"><label for="kk-w-oplata">Opłata za rozwiązanie umowy (zł)</label><input id="kk-w-oplata" type="number" inputmode="decimal" min="0" step="0.01"></div>
+      <div class="kk-pole" id="kk-g-oplata"><label for="kk-w-oplata">Opłata za rozwiązanie umowy (zł)</label><input id="kk-w-oplata" type="number" inputmode="decimal" min="0" step="0.01"></div>
       <div class="kk-pole"><label for="kk-w-stalaA">albo stała kwota łącznie (zł) — puste = czynsz i media + opłata</label><input id="kk-w-stalaA" type="number" inputmode="decimal" min="0" step="0.01" placeholder="puste"></div>
       <div class="kk-grupa">Oferta B</div>
       <div class="kk-pole"><label for="kk-w-oplataB">Opłata za rozwiązanie umowy (zł) — puste = jak w ofercie A</label><input id="kk-w-oplataB" type="number" inputmode="decimal" min="0" step="0.01" placeholder="jak w A"></div>
       <div class="kk-pole"><label for="kk-w-sufit">Nie więcej niż łącznie (zł)</label><input id="kk-w-sufit" type="number" inputmode="decimal" min="0" step="0.01"></div>
       <div class="kk-pole"><label for="kk-w-dni">Zakres suwaka (dni)</label><input id="kk-w-dni" type="number" inputmode="numeric" min="1" max="366" step="1"></div>
       <div class="kk-grupa">Dla porównania (puste = nie pokazuj)</div>
+      <div class="kk-pole"><label for="kk-w-w0">Bez zmian, do końca umowy — łącznie (zł)</label><input id="kk-w-w0" type="number" inputmode="decimal" min="0" step="0.01" placeholder="puste"></div>
       <div class="kk-pole"><label for="kk-w-w2">Wariant 2 z umowy — łącznie (zł)</label><input id="kk-w-w2" type="number" inputmode="decimal" min="0" step="0.01" placeholder="puste"></div>
       <div class="kk-pole"><label for="kk-w-w3">Wariant 3 z umowy — łącznie (zł)</label><input id="kk-w-w3" type="number" inputmode="decimal" min="0" step="0.01" placeholder="puste"></div>
     </div>
@@ -114,14 +116,14 @@ table.kk-rozb{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px
         <span class="kk-znacznik">korzystniejsza</span>
         <h3>Oferta A — stała kwota</h3>
         <p class="kk-pod" id="kk-opisA">Umowa kończy się <span id="kk-ostatni">—</span>. Kwota nie zależy od tego, kiedy znajdziemy lokatora.</p>
-        <div class="kk-kwota" id="kk-A">—<small>do dopłaty</small></div>
+        <div class="kk-kwota" id="kk-A">—<small id="kk-opA">do dopłaty</small></div>
         <table class="kk-rozb" id="kk-rozbA"></table>
       </div>
       <div class="kk-oferta" id="kk-ofB">
         <span class="kk-znacznik">korzystniejsza</span>
         <h3>Oferta B — do dnia nowego lokatora</h3>
-        <p class="kk-pod">Płatność tylko do dnia przed wprowadzeniem się nowej osoby, nigdy więcej niż <span id="kk-sufit">—</span> łącznie.</p>
-        <div class="kk-kwota" id="kk-B">—<small>do dopłaty</small></div>
+        <p class="kk-pod">Ostatni dzień umowy to dzień przed wprowadzeniem się nowej osoby. Płatność tylko do tego dnia, nigdy więcej niż <span id="kk-sufit">—</span> łącznie.</p>
+        <div class="kk-kwota" id="kk-B">—<small id="kk-opB">do dopłaty</small></div>
         <table class="kk-rozb" id="kk-rozbB"></table>
       </div>
     </div>
@@ -130,6 +132,7 @@ table.kk-rozb{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px
       <div class="kk-dni" style="margin-bottom:6px">Łącznie do zapłaty (przed odjęciem kaucji)</div>
       <div class="kk-pasek"><span>Oferta A</span><div class="kk-tor"><div class="kk-wyp a" id="kk-pA"></div></div><span id="kk-tA">—</span></div>
       <div class="kk-pasek"><span>Oferta B</span><div class="kk-tor"><div class="kk-wyp b" id="kk-pB"></div></div><span id="kk-tB">—</span></div>
+      <div class="kk-pasek" id="kk-rW0"><span>Bez zmian, do końca umowy</span><div class="kk-tor"><div class="kk-wyp" id="kk-pW0"></div></div><span id="kk-tW0">—</span></div>
       <div class="kk-pasek" id="kk-rW2"><span>Wariant 2 z umowy</span><div class="kk-tor"><div class="kk-wyp" id="kk-pW2"></div></div><span id="kk-tW2">—</span></div>
       <div class="kk-pasek" id="kk-rW3"><span>Wariant 3 z umowy</span><div class="kk-tor"><div class="kk-wyp" id="kk-pW3"></div></div><span id="kk-tW3">—</span></div>
     </div>
@@ -137,7 +140,8 @@ table.kk-rozb{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px
 
   <ul class="kk-uwagi">
     <li>Czynsz i media liczymy proporcjonalnie do liczby dni w miesiącu.</li>
-    <li>Porozumienie wymaga formy pisemnej — podpisu własnoręcznego na dwóch egzemplarzach.</li>
+    <li>Kwoty nie uwzględniają ewentualnych szkód, zaległości ani końcowego rozliczenia zaliczek na media.</li>
+    <li>Porozumienie wymaga formy pisemnej — sposób podpisania podajemy w wiadomości.</li>
     <li>Kalkulator nie zapisuje ani nie wysyła żadnych danych — liczy wyłącznie w przeglądarce.</li>
   </ul>
 </div>
@@ -146,7 +150,7 @@ table.kk-rozb{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px
 /*LOGIKA*/
 // oplataB: opłata w ofercie B, gdy inna niż w A (−1 = taka sama jak „oplata”; dodane 03.12.2026).
 // stalaA: oferta A jako stała kwota łącznie, bez rozbicia na czynsz i opłatę (−1 = rozbicie jak dotąd; 03.12.2026).
-var DOMYSLNE = {stawka: 1500, kaucja: 1600, oplata: 2000, oplataB: -1, stalaA: -1, sufit: 3875, od: "2026-12-01", ostatni: "2026-12-31", w2: 3875, w3: 3950, dni: 90};
+var DOMYSLNE = {stawka: 1500, kaucja: 1600, oplata: 2000, oplataB: -1, stalaA: -1, sufit: 3875, od: "2026-12-01", ostatni: "2026-12-31", w0: -1, w2: 3875, w3: 3950, dni: 90};
 function oplataB(p) { return p.oplataB >= 0 ? p.oplataB : p.oplata; }
 
 function parametry(hash) {
@@ -156,6 +160,7 @@ function parametry(hash) {
     var kv = para.split("=");
     if (kv.length !== 2 || !(kv[0] in DOMYSLNE)) return;
     var v = decodeURIComponent(kv[1]);
+    if (v === "" && (kv[0] === "w0" || kv[0] === "w2" || kv[0] === "w3")) { p[kv[0]] = -1; return; }
     if (typeof DOMYSLNE[kv[0]] === "number") { v = Number(v.replace(",", ".")); if (!isFinite(v) || v < 0) return; }
     else if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
     p[kv[0]] = v;
@@ -188,7 +193,7 @@ function oblicz(p, przesuniecie) {
     miesiacA: miesiacA, razemA: razemA, doplataA: gr(razemA - p.kaucja),
     czynszB: czynszB, razemB: gr(razemB), sufitDziala: razemBbez > p.sufit, doplataB: gr(razemB - p.kaucja),
     lepsza: razemB < razemA ? "B" : (razemA < razemB ? "A" : "="),
-    w2: p.w2, w3: p.w3
+    w0: p.w0, w2: p.w2, w3: p.w3
   };
 }
 /*KONIEC*/
@@ -202,6 +207,8 @@ if (typeof document !== "undefined") {
   var dzien = function (d) { return d.toLocaleDateString("pl-PL", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"}); };
   var krotko = function (d) { return d.toLocaleDateString("pl-PL", {day: "numeric", month: "short", timeZone: "UTC"}); };
   var wiersz = function (a, b, suma) { return "<tr" + (suma ? ' class="kk-suma"' : "") + "><td>" + a + "</td><td>" + b + "</td></tr>"; };
+  // Kaucja większa niż należność: zamiast ujemnej dopłaty pokazujemy zwrot.
+  var saldoOpis = function (x) { return x < 0 ? "do zwrotu z kaucji" : "do dopłaty"; };
   var s = $("kk-suwak");
 
   var hash = String(location.hash || "");
@@ -220,7 +227,7 @@ if (typeof document !== "undefined") {
 
   var wpisz = function (id, v) { $(id).value = (typeof v === "number" && v < 0) ? "" : v; };
   wpisz("kk-w-czynsz", czynsz0); wpisz("kk-w-media", media0);
-  ["kaucja", "od", "ostatni", "oplata", "stalaA", "oplataB", "sufit", "dni", "w2", "w3"].forEach(function (k) { wpisz("kk-w-" + k, P[k]); });
+  ["kaucja", "od", "ostatni", "oplata", "stalaA", "oplataB", "sufit", "dni", "w0", "w2", "w3"].forEach(function (k) { wpisz("kk-w-" + k, P[k]); });
 
   // Odczyt pól: liczba ≥ 0; puste pole opcjonalne = −1 (jak w logice), puste obowiązkowe = błąd.
   var liczba = function (id, opcjonalne) {
@@ -237,7 +244,7 @@ if (typeof document !== "undefined") {
     p.stawka = gr(cz + Math.max(me, 0));
     [["kaucja", "kaucja", false], ["oplata", "opłata w ofercie A", true], ["stalaA", "stała kwota", true],
      ["oplataB", "opłata w ofercie B", true], ["sufit", "„nie więcej niż” w ofercie B", false],
-     ["w2", "wariant 2", true], ["w3", "wariant 3", true]].forEach(function (e) {
+     ["w0", "bez zmian", true], ["w2", "wariant 2", true], ["w3", "wariant 3", true]].forEach(function (e) {
       p[e[0]] = liczba("kk-w-" + e[0], e[2]);
       if (isNaN(p[e[0]])) bledy.push(e[1]);
     });
@@ -245,7 +252,7 @@ if (typeof document !== "undefined") {
     p.od = $("kk-w-od").value; p.ostatni = $("kk-w-ostatni").value;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(p.od)) bledy.push("najem liczony od");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(p.ostatni)) bledy.push("koniec umowy");
-    else if (bledy.indexOf("najem liczony od") < 0 && p.ostatni < p.od) bledy.push("koniec umowy jest przed początkiem");
+    else if (p.stalaA < 0 && bledy.indexOf("najem liczony od") < 0 && p.ostatni < p.od) bledy.push("koniec umowy jest przed początkiem");
     p.dni = Math.round(liczba("kk-w-dni"));
     if (!(p.dni >= 1 && p.dni <= 366)) bledy.push("zakres suwaka (1–366 dni)");
     return {p: p, bledy: bledy};
@@ -255,20 +262,23 @@ if (typeof document !== "undefined") {
     var n = +s.value, w = oblicz(P, n);
     $("kk-data").textContent = dzien(w.nowy);
     $("kk-pusty").textContent = n === 0 ? "od razu" : "pokój pusty przez " + n + (n === 1 ? " dzień" : " dni");
-    $("kk-A").firstChild.nodeValue = zl(w.doplataA);
-    $("kk-B").firstChild.nodeValue = zl(w.doplataB);
+    $("kk-A").firstChild.nodeValue = zl(Math.abs(w.doplataA));
+    $("kk-B").firstChild.nodeValue = zl(Math.abs(w.doplataB));
+    $("kk-opA").textContent = saldoOpis(w.doplataA);
+    $("kk-opB").textContent = saldoOpis(w.doplataB);
     $("kk-rozbA").innerHTML = (P.stalaA >= 0
       ? wiersz("stała kwota łącznie", zl(w.razemA))
       : wiersz("czynsz i media do " + krotko(dataUTC(P.ostatni)), zl(w.miesiacA)) + wiersz("opłata za rozwiązanie umowy", zl(P.oplata))) +
-      wiersz("minus kaucja", "−" + zl(P.kaucja)) + wiersz("do dopłaty", zl(w.doplataA), true);
+      wiersz("minus kaucja", "−" + zl(P.kaucja)) + wiersz(saldoOpis(w.doplataA), zl(Math.abs(w.doplataA)), true);
     $("kk-rozbB").innerHTML = (w.sufitDziala
       ? wiersz("łącznie (gwarancja — nie więcej niż " + zl(P.sufit) + ")", zl(w.razemB))
       : wiersz("czynsz i media za " + n + " dni", zl(w.czynszB)) + wiersz("opłata za rozwiązanie umowy", zl(oplataB(P)))) +
-      wiersz("minus kaucja", "−" + zl(P.kaucja)) + wiersz("do dopłaty", zl(w.doplataB), true);
+      wiersz("minus kaucja", "−" + zl(P.kaucja)) + wiersz(saldoOpis(w.doplataB), zl(Math.abs(w.doplataB)), true);
     $("kk-ofA").classList.toggle("kk-lepsza", w.lepsza === "A");
     $("kk-ofB").classList.toggle("kk-lepsza", w.lepsza === "B");
-    var paski = [["A", w.razemA], ["B", w.razemB], ["W2", w.w2], ["W3", w.w3]];
+    var paski = [["A", w.razemA], ["B", w.razemB], ["W0", w.w0], ["W2", w.w2], ["W3", w.w3]];
     var max = Math.max.apply(null, paski.map(function (e) { return e[1]; }).concat([0.01]));
+    $("kk-rW0").classList.toggle("kk-ukryj", !(w.w0 >= 0));
     $("kk-rW2").classList.toggle("kk-ukryj", !(w.w2 >= 0));
     $("kk-rW3").classList.toggle("kk-ukryj", !(w.w3 >= 0));
     paski.forEach(function (e) {
@@ -280,6 +290,7 @@ if (typeof document !== "undefined") {
 
   var uklad = function () {
     var z = zPol();
+    $("kk-g-oplata").classList.toggle("kk-ukryj", z.p.stalaA >= 0 && z.p.oplataB >= 0 && z.p.oplata >= 0);
     $("kk-blad").style.display = z.bledy.length ? "block" : "none";
     $("kk-blad").textContent = z.bledy.length ? "Sprawdź pola: " + z.bledy.join(", ") + ". Wynik pokazuje ostatnie poprawne dane." : "";
     if (z.bledy.length) return;
