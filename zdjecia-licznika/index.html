@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' blob:; script-src 'sha256-5OsNQa1DJDcwR1np06+gjQgGN/UaN0/j67FOb5fWZ2Q='; connect-src https://script.google.com/macros/s/AKfycbzZEMs5Q2KywcE3vDsLXPAAE7ZOPPeq_3tZm-HGg1NeNCQBM3Pe3xNpoq30-bzZ9mnK/exec https://script.googleusercontent.com/macros/echo; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' blob:; script-src 'sha256-zQuNug3YeNZwO/EIXGF24oeGNVMgrFtKvGGT7kFzRZI='; connect-src https://script.google.com/macros/s/AKfycbzZEMs5Q2KywcE3vDsLXPAAE7ZOPPeq_3tZm-HGg1NeNCQBM3Pe3xNpoq30-bzZ9mnK/exec https://script.googleusercontent.com/macros/echo; base-uri 'none'; form-action 'none'">
 <title>Zdjęcia licznika · KOPI Investments</title>
 <!--
   Zdjęcia licznika od lokatora. Strona ukryta: noindex, poza menu. Wejście: /zdjecia-licznika/#<klucz>.
@@ -102,8 +102,8 @@ button,.w{font:inherit;cursor:pointer}
       <input type="file" id="pliki" accept="image/*" multiple></label>
     <div id="lista" aria-live="polite"></div>
     <div class="dz" id="dzien" role="group" aria-labelledby="dzien-pytanie" hidden>
-      <p><b id="dzien-pytanie"></b><br>Jeśli są z różnych dni, prosimy wysłać je osobno.</p>
-      <div><button type="button" id="dzisiaj">Dzisiaj</button><label for="data">albo inny dzień:</label><input type="date" id="data"></div>
+      <p><b id="dzien-pytanie"></b><span id="dzien-rozne"><br>Jeśli są z różnych dni, prosimy wysłać je osobno.</span></p>
+      <div><button type="button" id="dzisiaj">Dzisiaj</button><label for="data">albo inny dzień:</label><input type="date" id="data" aria-describedby="blad"></div>
     </div>
     <p class="blad" id="blad" role="alert" hidden></p>
     <button type="button" class="b" id="wyslij" hidden></button>
@@ -117,7 +117,7 @@ button,.w{font:inherit;cursor:pointer}
   var BOK = 1600, JAKOSC = 0.85, MAX_PLIKOW = 12, MAX_DNI_WSTECZ = 370;
   var $ = function (id) { return document.getElementById(id); };
   var tekst = function (id, t) { $(id).textContent = t; };
-  var klucz = '', zdjecia = [], wToku = false, nrWczytania = 0, licznikId = 0;
+  var klucz = '', zdjecia = [], wToku = false, nadmiar = false, nrWczytania = 0, licznikId = 0;
 
   function zAdresu() {
     var m = /^#([0-9a-f]{32})$/.exec(location.hash);
@@ -160,7 +160,9 @@ button,.w{font:inherit;cursor:pointer}
       if (!o) return '';
       for (var i = 0; i < 19; i++) s += String.fromCharCode(v.getUint8(t + o + i));
       var m = /^(20\d\d):(\d\d):(\d\d) (\d\d:\d\d:\d\d)$/.exec(s);
-      return m ? m[1] + '-' + m[2] + '-' + m[3] + ' ' + m[4] : '';
+      if (!m) return '';
+      var dzien = m[1] + '-' + m[2] + '-' + m[3], d = new Date(dzien + 'T' + m[4] + 'Z');
+      return !isNaN(d) && d.toISOString().slice(0, 10) === dzien ? dzien + ' ' + m[4] : '';   // „0000”, 30 lutego = brak daty
     }
     var ifd0 = u32(4), exif = pole(ifd0, 0x8769);
     // 0x9003 = moment zrobienia. 0x0132 to data ostatniej edycji, więc jej NIE używamy.
@@ -221,7 +223,8 @@ button,.w{font:inherit;cursor:pointer}
     var czeka = doWyslania().length;
     var czyta = doWyslania().some(function (z) { return z.data === null; }), bez = bezDaty().length;
     $('dzien').hidden = wToku || czyta || !bez;
-    tekst('dzien-pytanie', bez === zdjecia.length ? 'Kiedy zrobiono te zdjęcia?' : 'Kiedy zrobiono zdjęcia z napisem „bez daty”?');
+    tekst('dzien-pytanie', 'Kiedy zrobiono ' + (bez === zdjecia.length ? (bez === 1 ? 'to zdjęcie?' : 'te zdjęcia?') : (bez === 1 ? 'zdjęcie' : 'zdjęcia') + ' z napisem „bez daty”?'));
+    $('dzien-rozne').hidden = bez < 2;
     $('wyslij').hidden = !czeka && !wToku;
     $('wyslij').disabled = wToku || czyta;
     tekst('wyslij', wToku ? 'Wysyłamy, prosimy nie zamykać strony…' : czyta ? 'Sprawdzamy zdjęcia…' : 'Wyślij ' + odmiana(czeka));
@@ -238,6 +241,9 @@ button,.w{font:inherit;cursor:pointer}
     var ile = (Date.parse(dzisiaj()) - Date.parse(t)) / 86400000;
     return /^\d{4}-\d\d-\d\d$/.test(t) && ile >= 0 && ile <= MAX_DNI_WSTECZ;
   }
+  /** Podany dzień znika razem z ostatnim zdjęciem, którego dotyczył; inaczej dostałoby go następne. */
+  function zapomnijDzien() { if (!bezDaty().length) $('data').value = ''; }
+  function ostrzez() { blad(nadmiar ? 'Jednocześnie można wysłać ' + MAX_PLIKOW + ' zdjęć. Pozostałe prosimy dodać po wysłaniu tych.' : ''); }
   function pytajODzien(t) { blad(t); $('data').focus(); }
   /** Data z pliku czytana od razu po wyborze, po jednym pliku, bo od niej zależy, czy pytamy o dzień. */
   function czytajDaty(nowe) {
@@ -251,18 +257,17 @@ button,.w{font:inherit;cursor:pointer}
     if (wToku) return;
     URL.revokeObjectURL(z.url);
     zdjecia = zdjecia.filter(function (x) { return x !== z; });
-    blad(''); rysuj();
+    if (!zdjecia.length) nadmiar = false;
+    zapomnijDzien(); ostrzez(); rysuj();
   }
   function dodaj(pliki) {
-    var nadmiar = false, nowe = [];
-    blad('');
+    var nowe = [];
     Array.prototype.forEach.call(pliki, function (f) {
-      if (zdjecia.length >= MAX_PLIKOW) { nadmiar = true; return; }
+      if (zdjecia.filter(function (z) { return z.stan !== 'poszlo'; }).length >= MAX_PLIKOW) { nadmiar = true; return; }
       var z = { nr: ++licznikId, id: noweId(), plik: f, url: URL.createObjectURL(f), stan: 'czeka', data: null };
       zdjecia.push(z); nowe.push(z);
     });
-    if (nadmiar) blad('Jednocześnie można wysłać ' + MAX_PLIKOW + ' zdjęć. Pozostałe prosimy dodać po wysłaniu tych.');
-    rysuj(); czytajDaty(nowe);
+    ostrzez(); rysuj(); czytajDaty(nowe);
   }
 
   function wyslijJedno(z) {
@@ -283,22 +288,24 @@ button,.w{font:inherit;cursor:pointer}
     if (wToku || !doWyslania().length) return;
     var kolejka = doWyslania();
     if (kolejka.some(function (z) { return z.data === null; })) return;
-    if (bezDaty().length && !$('data').value) { pytajODzien('Prosimy podać, kiedy zrobiono zdjęcia.'); return; }
+    if (bezDaty().length && !$('data').value) { pytajODzien('Prosimy nacisnąć „Dzisiaj” albo podać inny dzień.'); return; }
     if (bezDaty().length && !dzienOk($('data').value)) { pytajODzien('Prosimy sprawdzić dzień, zwłaszcza rok.'); return; }
     wToku = true; blad(''); rysuj();
     kolejka.reduce(function (p, z) { return p.then(function () { return wyslijJedno(z); }); }, Promise.resolve()).then(function () {
-      wToku = false;
+      wToku = false; zapomnijDzien();
+      if (zAdresu() !== klucz) { wczytaj(); return; }       // w trakcie wysyłki otwarto inny link
       var poszlo = zdjecia.filter(function (z) { return z.stan === 'poszlo'; }).length;
       if (zdjecia.length > poszlo) {
-        blad('Jednego lub kilku plików nie da się otworzyć jako zdjęcia. Pozostałe zostały wysłane.');
+        blad('Jednego lub kilku plików nie da się otworzyć jako zdjęcia. Pozostałe zostały wysłane. Prosimy usunąć te pliki i wybrać zdjęcia jeszcze raz.');
         rysuj(); return;
       }
-      zdjecia.forEach(function (z) { URL.revokeObjectURL(z.url); });
-      zdjecia = []; $('data').value = '';
-      ekran('Dziękujemy, mamy ' + odmiana(poszlo), 'To wszystko. Stronę można zamknąć.');
+      var zostaly = nadmiar;
+      wyczysc();
+      ekran('Dziękujemy, mamy ' + odmiana(poszlo), zostaly ? 'Jeśli zostały jeszcze niewysłane zdjęcia, prosimy wysłać je teraz.' : 'To wszystko. Stronę można zamknąć.');
       $('jeszcze').hidden = false; $('naglowek').focus();
     }).catch(function (e) {
-      wToku = false; rysuj();
+      wToku = false; zapomnijDzien(); rysuj();
+      if (zAdresu() !== klucz) { wczytaj(); return; }
       if (e && e.message === 'LINK_NIEWAZNY') { niewazny(); return; }
       if (e && e.message === 'ZLY_DZIEN') { pytajODzien('Prosimy sprawdzić dzień, zwłaszcza rok.'); return; }
       blad(e && e.message === 'LIMIT' ? 'Przyszło już bardzo dużo zdjęć. Prosimy o kontakt.'
@@ -306,15 +313,20 @@ button,.w{font:inherit;cursor:pointer}
     });
   }
 
+  function wyczysc() {
+    zdjecia.forEach(function (z) { URL.revokeObjectURL(z.url); });
+    zdjecia = []; nadmiar = false; $('data').value = '';
+  }
   function formularz() {
     ekran('Zdjęcia podzielnika ciepła', 'To białe urządzenie na grzejniku w pokoju.');
-    blad(''); rysuj();
+    ostrzez(); rysuj();
     $('praca').hidden = false;
   }
   function wczytaj() {
     if (wToku) return;
-    var nr = ++nrWczytania;
-    klucz = zAdresu();
+    var nr = ++nrWczytania, nowy = zAdresu();
+    if (nowy !== klucz) wyczysc();                          // zdjęcia spod jednego linku nie mogą pójść pod drugi
+    klucz = nowy;
     if (!klucz) { niewazny(); return; }
     ekran('Chwileczkę…', 'Wczytujemy stronę.');
     wolaj({ fn: 'pokaz', k: klucz }).then(function (r) {
@@ -332,8 +344,8 @@ button,.w{font:inherit;cursor:pointer}
   $('ponow').addEventListener('click', wczytaj);
   $('jeszcze').addEventListener('click', formularz);
   $('wyslij').addEventListener('click', wyslij);
-  $('dzisiaj').addEventListener('click', function () { $('data').value = dzisiaj(); blad(''); });
-  $('data').addEventListener('change', function () { blad(''); });
+  $('dzisiaj').addEventListener('click', function () { $('data').value = dzisiaj(); ostrzez(); });
+  $('data').addEventListener('change', ostrzez);
   $('pliki').addEventListener('change', function () { dodaj(this.files); this.value = ''; });
   addEventListener('hashchange', wczytaj);
   addEventListener('beforeunload', function (e) { if (wToku) { e.preventDefault(); e.returnValue = ''; } });
